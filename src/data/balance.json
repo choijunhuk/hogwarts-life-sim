@@ -1,0 +1,112 @@
+{
+  "_comment": "모든 게임 밸런스 수치. 코드 수정 없이 여기서 튜닝한다.",
+
+  "week": {
+    "totalWeeks": 36,
+    "weeksPerTerm": 12
+  },
+
+  "stats": {
+    "max": 100,
+    "startBase": 5,
+    "_comment": "성장 공식: gain = base * (1 - current/max) + rand(0, randomBonus). 수확 체감 곡선 — 초반엔 쑥쑥, 후반엔 정체. 스탯 올인보다 분산 투자가 효율적이도록. (시뮬 결과 6/2는 전과목 97 포화 → 3.2/1로 하향: 집중 과목 ~80, 분산 ~55)",
+    "classGainBase": 3.2,
+    "classGainRandom": 1,
+    "derivedGainBase": 2.8,
+    "derivedGainRandom": 1.2
+  },
+
+  "stamina": {
+    "max": 100,
+    "start": 100,
+    "costPerClass": 6,
+    "costWeekendActive": 15,
+    "restRecover": 45,
+    "weeklyRecover": 10,
+    "_comment": "주중 5수업 = 30 소모, 주말 활동 15 추가. 휴식 없이 3주 달리면 양호실 근처. 쉬어가는 리듬 강제.",
+    "infirmaryRecover": 80
+  },
+
+  "blood": {
+    "_comment": "혈통별 시작 보정. 유불리가 아니라 플레이 스타일 차이가 되도록 설계.",
+    "muggleborn": { "stats": { "intellect": 5 }, "galleons": 10, "flags": { "muggleborn": true } },
+    "halfblood": { "stats": { "charm": 3, "courage": 2 }, "galleons": 20, "flags": { "halfblood": true } },
+    "pureblood": { "stats": { "charms": 3 }, "galleons": 40, "flags": { "pureblood": true } }
+  },
+
+  "housePassive": {
+    "_comment": "기숙사 패시브 배율/보너스",
+    "gryffindor": { "courageGainMult": 1.5 },
+    "ravenclaw": { "intellectGainMult": 1.5 },
+    "hufflepuff": { "staminaRecoverBonus": 10 },
+    "slytherin": { "galleonMult": 1.5 }
+  },
+
+  "housePoints": {
+    "start": 0,
+    "rivalWeeklyMin": 0,
+    "rivalWeeklyMax": 8,
+    "_comment": "타 기숙사는 매주 랜덤 증가로 경쟁 시뮬레이션"
+  },
+
+  "weekend": {
+    "library": { "stats": { "intellect": 4 }, "stamina": -8 },
+    "quidditch": { "stats": { "flying": 5, "stamina": 0 }, "stamina": -15 },
+    "greenhouse": { "stats": { "herbology": 4 }, "stamina": -10 },
+    "commonroom": { "affinityGain": 8, "stamina": -5 },
+    "hogsmeade": { "stamina": -8, "unlockTerm": 3 },
+    "rest": { "stamina": 45 }
+  },
+
+  "affinity": {
+    "max": 100,
+    "charmBonusPer10": 0.1,
+    "_comment": "호감도 상승량 = 기본량 * (1 + 매력/10 * charmBonusPer10). 매력 50이면 +50%."
+  },
+
+  "rivalry": {
+    "start": 50,
+    "examWinDelta": -8,
+    "examLoseDelta": 8,
+    "duelWinDelta": -10,
+    "duelLoseDelta": 10,
+    "rivalExamBase": 42,
+    "rivalExamPerTerm": 9,
+    "_comment": "경쟁도 낮을수록 내가 우위. 라이벌 시험 점수 = base + term*perTerm ± 5. 학년말 대결 난이도에 반영."
+  },
+
+  "duel": {
+    "playerBaseHp": 50,
+    "hpPerDadaPoint": 0.8,
+    "hitBonusPerCharmsPoint": 0.002,
+    "equipSlots": 4,
+    "tournamentComment": "학기별 토너먼트 상대 강함 (HP / 공격보정). 시뮬: 랜덤봇 평균 우승 2.4/3 → 과다, hp/power 상향해 0.5~0.8 목표 (전승 우승은 '집중 육성' 보상이어야 함)",
+    "tournament": {
+      "term1": { "hp": 50, "powerMult": 1.1, "aiAggression": 0.6 },
+      "term2": { "hp": 70, "powerMult": 1.4, "aiAggression": 0.7 },
+      "term3": { "hp": 92, "powerMult": 1.7, "aiAggression": 0.75 }
+    },
+    "championHousePoints": 50,
+    "winHousePoints": 10
+  },
+
+  "exam": {
+    "_comment": "시험 점수 = 과목스탯 + 지력*intellectWeight + rand(-randomSpan, +randomSpan). 등급 컷은 점수 기준.",
+    "intellectWeight": 0.3,
+    "randomSpan": 8,
+    "gradeCuts": { "O": 80, "E": 63, "A": 45, "P": 30, "D": 15 },
+    "_comment2": "컷 미달은 T. O는 '집중 육성 + 지력 투자'해야 나오는 등급 (시뮬로 랜덤봇 O율 하향 조정)."
+  },
+
+  "ending": {
+    "headStudent": { "minGradeCount": { "O": 4 }, "_comment": "3학기 시험에서 O 등급 누적 4개 이상 + 전과목 평균 E 이상" },
+    "friendship": { "npcCount": 3, "minAffinity": 90 },
+    "expelled": { "maxHousePoints": -30, "maxAvgStat": 25 },
+    "newGamePlusBonus": { "allStats": 5 }
+  },
+
+  "economy": {
+    "startGalleons": 20,
+    "eventRewardMult": 1.0
+  }
+}

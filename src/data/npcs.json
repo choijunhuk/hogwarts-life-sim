@@ -1,0 +1,146 @@
+{
+  "_comment": "오리지널 NPC 6명 — 동급생 4(기숙사별 1) + 라이벌 1 + 상급생 멘토 1. 원작 주연 등장 금지, 전부 창작 캐릭터. affinityEvents의 eventId는 events/affinity.json에 정의.",
+
+  "npcs": [
+    {
+      "id": "roan",
+      "name": "로안 페더비",
+      "house": "gryffindor",
+      "role": "classmate",
+      "description": "겁이 없는 게 아니라 겁을 잊어버리는 타입. 사고뭉치지만 미워할 수 없다.",
+      "schedule": ["평일 저녁: 연습 경기장", "주말: 휴게실 벽난로 앞"],
+      "greetings": [
+        "야! 오늘 움직이는 계단이 나를 5층에 내려놨다? 완전 모험이었어.",
+        "다음 비행 수업 때 내기하자. 진 사람이 개구리 초콜릿 사기.",
+        "필치가 또 나 잡으러 다녀. 내가 뭘 했다고… 아, 그거 했구나."
+      ],
+      "affinityEvents": [
+        { "at": 30, "eventId": "aff_roan_30" },
+        { "at": 60, "eventId": "aff_roan_60" },
+        { "at": 90, "eventId": "aff_roan_90" }
+      ]
+    },
+    {
+      "id": "wren",
+      "name": "렌 오길비",
+      "house": "ravenclaw",
+      "role": "classmate",
+      "description": "책 속에 사는 아이. 말수는 적지만 한 번 입을 열면 도서관 하나가 쏟아진다.",
+      "schedule": ["평일 저녁: 도서관 창가 자리", "주말: 도서관 아니면 휴게실"],
+      "greetings": [
+        "…아, 안녕. 방금 읽던 문단만 끝내고. …끝냈어. 무슨 일이야?",
+        "달빛버섯은 보름달에 채집해야 효과가 3배야. 왜 아무도 안 궁금해하지?",
+        "시험 범위 정리했는데… 볼래? 아무한테나 보여주는 거 아니야."
+      ],
+      "affinityEvents": [
+        { "at": 30, "eventId": "aff_wren_30" },
+        { "at": 60, "eventId": "aff_wren_60" },
+        { "at": 90, "eventId": "aff_wren_90" }
+      ]
+    },
+    {
+      "id": "posy",
+      "name": "포지 허니웰",
+      "house": "hufflepuff",
+      "role": "classmate",
+      "description": "온실의 모든 식물 이름을 외우고 있다. 주머니에서 늘 뭔가 먹을 게 나온다.",
+      "schedule": ["평일 저녁: 온실", "주말: 주방 근처 (어떻게 들어가는지는 비밀)"],
+      "greetings": [
+        "이거 먹을래? 호박 파이. 주방 요정들이 챙겨줬어. …어떻게 친해졌는지는 비밀!",
+        "네 화분에 물 줬어. 목말라 보이길래. 화분한테도 인사해 줘.",
+        "오늘 스프라우트 교수님이 내 이름 기억해 주셨다? 최고의 날이야."
+      ],
+      "affinityEvents": [
+        { "at": 30, "eventId": "aff_posy_30" },
+        { "at": 60, "eventId": "aff_posy_60" },
+        { "at": 90, "eventId": "aff_posy_90" }
+      ]
+    },
+    {
+      "id": "sable",
+      "name": "세이블 크로프트",
+      "house": "slytherin",
+      "role": "classmate",
+      "description": "말끝마다 계산이 붙지만, 갚을 빚은 반드시 갚는다. 의외로 정직한 장사꾼 기질.",
+      "schedule": ["평일 저녁: 지하 휴게실", "주말: 복도 어딘가에서 '거래' 중"],
+      "greetings": [
+        "정보 하나에 2갈레온. …너한테는 특별히 공짜. 오늘만.",
+        "그 깃펜 어디서 났어? 좋은 물건이네. 팔 생각 있으면 말해.",
+        "슬리데린이 다 음흉하다는 건 편견이야. 난 아주 투명하게 음흉하거든."
+      ],
+      "affinityEvents": [
+        { "at": 30, "eventId": "aff_sable_30" },
+        { "at": 60, "eventId": "aff_sable_60" },
+        { "at": 90, "eventId": "aff_sable_90" }
+      ]
+    },
+    {
+      "id": "idris",
+      "name": "이드리스 밴",
+      "house": "slytherin",
+      "role": "rival",
+      "description": "입학식 날부터 너를 '경쟁자'로 지목했다. 재수 없게 실력이 진짜 좋다. 호감도가 아니라 경쟁도로 움직이는 관계.",
+      "schedule": ["평일 저녁: 결투 연습실", "주말: 너를 찾아다님 (시비 걸러)"],
+      "greetings": [
+        "아직도 그 수준이야? 실망인데.",
+        "이번 시험, 네 점수 확인했어. …다음엔 좀 더 분발해. 시시하잖아.",
+        "내가 왜 너만 신경 쓰는 줄 알아? …글쎄, 나도 몰라. 그게 제일 짜증나."
+      ],
+      "affinityEvents": []
+    },
+    {
+      "id": "noura",
+      "name": "누라 파티왈라",
+      "house": "gryffindor",
+      "role": "classmate",
+      "description": "빗자루 위에서 태어난 게 아닐까 싶은 아이. 퀴디치 전술 노트가 교과서보다 두껍다.",
+      "schedule": ["평일 새벽: 연습 경기장 (해 뜨기 전부터)", "주말: 경기장 아니면 빗자루 정비"],
+      "greetings": [
+        "새벽 연습 왔었어? 못 봤는데. …안 왔구나. 내일은 와. 5시야.",
+        "울롱가리 페인트라는 기술이 있는데— 아 잠깐, 이거 설명하려면 세 시간 걸려. 앉아봐.",
+        "네 빗자루 꼬리솔 각도 삐뚤어졌어. 이리 줘봐, 못 참겠어."
+      ],
+      "affinityEvents": [
+        { "at": 30, "eventId": "aff_noura_30" },
+        { "at": 60, "eventId": "aff_noura_60" },
+        { "at": 90, "eventId": "aff_noura_90" }
+      ]
+    },
+    {
+      "id": "theo",
+      "name": "테오 브램블",
+      "house": "hufflepuff",
+      "role": "classmate",
+      "description": "유령이라면 사족을 못 쓰는 아이. '유령 인명록'을 직접 만들고 있다. 유령들이 먼저 인사한다.",
+      "schedule": ["평일 저녁: 유령이 나오는 복도 순회", "주말: 4층 갑옷 전시실 (유령 인터뷰)"],
+      "greetings": [
+        "쉿— 지금 3층 유령이 지나가는 중이야. …인사했어? 예의는 지켜야지.",
+        "인명록 37번째 유령을 찾았어! 지하 2층에 사는 수줍은 분인데, 400년 만에 이름을 말해줬대.",
+        "유령이 무섭다는 건 편견이야. 걔들은 그냥… 시간이 많은 선배들이야."
+      ],
+      "affinityEvents": [
+        { "at": 30, "eventId": "aff_theo_30" },
+        { "at": 60, "eventId": "aff_theo_60" },
+        { "at": 90, "eventId": "aff_theo_90" }
+      ]
+    },
+    {
+      "id": "marlow",
+      "name": "말로우 티크",
+      "house": "ravenclaw",
+      "role": "mentor",
+      "description": "5학년 반장. 후배들 시험 전에 나타나는 걸로 유명하다. 결투 클럽 운영진.",
+      "schedule": ["평일 저녁: 반장 순찰", "주말: 결투 클럽 연습실"],
+      "greetings": [
+        "1학년치고 눈빛이 좋네. 결투 클럽 와 볼 생각 없어?",
+        "시험은 요령이야. 요령의 8할은 잠을 자는 거고. 밤새지 마.",
+        "복도에서 뛰지 마. …라고 말해야 하는 게 반장 일이야. 뛴 건 못 본 걸로 할게."
+      ],
+      "affinityEvents": [
+        { "at": 30, "eventId": "aff_marlow_30" },
+        { "at": 60, "eventId": "aff_marlow_60" },
+        { "at": 90, "eventId": "aff_marlow_90" }
+      ]
+    }
+  ]
+}

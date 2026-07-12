@@ -1,0 +1,335 @@
+{
+  "_comment": "일상 랜덤 이벤트 20개 — 전부 창작 텍스트. chance로 발동 확률, priority 기본 0.",
+  "events": [
+    {
+      "id": "daily_stairs",
+      "title": "움직이는 계단",
+      "trigger": { "weekMin": 2, "chance": 0.5 },
+      "scenes": [
+        {
+          "text": "수업 5분 전. 그런데 계단이 마음대로 방향을 틀어 낯선 4층 복도에 내려놓았다. 계단 난간이 뻔뻔하게 삐걱거린다.",
+          "choices": [
+            { "text": "전력 질주로 돌아간다", "outcomes": [{ "stats": { "stamina": -8, "flying": 1 }, "text": "숨은 턱까지 찼지만 지각은 면했다. 복도 초상화들이 박수를 쳐 줬다." }] },
+            { "text": "차라리 이 참에 4층을 구경한다", "outcomes": [{ "stats": { "courage": 2, "intellect": 1 }, "housePoints": -3, "text": "지각으로 3점 감점. 하지만 벽에 숨은 낙서 지도를 발견했다. 손해는 아니었을지도." }] },
+            { "text": "지나가는 유령에게 지름길을 묻는다", "requirement": { "stats": { "charm": 15 } }, "outcomes": [{ "stats": { "charm": 2 }, "text": "유령이 벽을 통과하는 지름길을 알려줬다. 물론 당신은 벽을 통과할 수 없어서, 그 옆의 태피스트리 뒤 통로로 갔다. 세이프." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_potion_boom",
+      "title": "마법약 수업의 폭발",
+      "trigger": { "weekMin": 3, "chance": 0.45 },
+      "scenes": [
+        {
+          "text": "옆자리 학생의 솥이 불길한 보라색으로 부글거린다. 교수는 반대편 끝에 있다. 솥이 점점 부풀어 오른다.",
+          "choices": [
+            { "text": "불을 빼고 저어준다", "requirement": { "stats": { "potions": 15 } }, "outcomes": [{ "stats": { "potions": 3 }, "housePoints": 5, "text": "위기를 넘겼다. 교수가 눈썹을 들어올리며 5점을 주었다. 옆자리 학생은 평생 은인 취급하겠다고 한다." }] },
+            { "text": "책상 밑으로 피한다", "outcomes": [{ "stats": { "stamina": -3 }, "text": "펑! 보라색 거품이 천장까지 튀었다. 책상 밑은 안전했다. 머리카락만 빼고." }] },
+            { "text": "큰 소리로 교수를 부른다", "outcomes": [{ "stats": { "intellect": 1 }, "housePoints": 2, "text": "교수가 지팡이 한 번으로 솥을 잠재웠다. '침착한 신고였다'며 2점. 옆자리 학생은 반성문 세 장." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_ghost_chat",
+      "title": "수다쟁이 유령",
+      "trigger": { "weekMin": 2, "chance": 0.4 },
+      "scenes": [
+        {
+          "text": "도서관 가는 길, 목이 반쯤 투명한 유령이 말을 걸어온다. \"이보게 1학년! 내가 살아있을 때 이야기 좀 들어보겠나? 짧다네. 한 400년 정도.\"",
+          "choices": [
+            { "text": "정중히 끝까지 들어준다", "outcomes": [{ "stats": { "charm": 2, "stamina": -5 }, "text": "세 시간이 지났다. 하지만 유령은 감동했고, 이제 복도에서 만나면 시험 감독 교수의 기분을 미리 알려준다." }] },
+            { "text": "역사 질문으로 화제를 돌린다", "requirement": { "stats": { "intellect": 12 } }, "outcomes": [{ "stats": { "intellect": 3 }, "text": "유령의 이야기를 400년 마법사(史) 특강으로 바꿔버렸다. 어디서도 못 듣는 생생한 증언이었다." }] },
+            { "text": "\"수업이 있어서요!\" 하고 도망친다", "outcomes": [{ "stats": { "flying": 1 }, "text": "유령이 등 뒤에서 외쳤다. \"요즘 1학년들은 바빠!\" 미안하지만 사실이다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_lost_toad",
+      "title": "탈주한 두꺼비",
+      "trigger": { "weekMin": 1, "chance": 0.4 },
+      "scenes": [
+        {
+          "text": "복도에서 울먹이는 학생을 만났다. \"내 두꺼비 봤어? 초록색이고… 두꺼비같이 생겼어…\" 그때 저쪽 갑옷 뒤에서 '꾸억' 소리가 났다.",
+          "choices": [
+            { "text": "갑옷 뒤로 살금살금 접근한다", "outcomes": [{ "stats": { "courage": 1, "charm": 1 }, "housePoints": 3, "text": "잡았다! 두꺼비는 불만스러워 보였지만 주인은 세상을 되찾은 표정이었다." }] },
+            { "text": "빗자루 조종술로 위에서 덮친다", "requirement": { "stats": { "flying": 15 } }, "outcomes": [{ "stats": { "flying": 3 }, "housePoints": 5, "text": "실내 저공비행 금지 규정이 있지만, 두꺼비 구조 작전의 화려함에 지나가던 반장도 모른 척했다." }] },
+            { "text": "못 본 척한다 (두꺼비의 자유를 존중)", "outcomes": [{ "stats": { "intellect": 1 }, "text": "두꺼비는 그날 밤 스스로 기숙사로 돌아갔다고 한다. 야생은 생각보다 추웠던 모양이다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_library_secret",
+      "title": "도서관의 이상한 책",
+      "trigger": { "weekMin": 4, "chance": 0.35 },
+      "scenes": [
+        {
+          "text": "도서관 구석 서가에서 책 한 권이 혼자 파르르 떨고 있다. 제목은 「읽지 마시오」. 사서는 자리에 없다.",
+          "choices": [
+            { "text": "제목의 지시를 정확히 무시한다", "requirement": { "stats": { "courage": 15 } }, "outcomes": [{ "stats": { "courage": 3, "intellect": 2 }, "flags": { "read_forbidden_book": true }, "text": "책이 비명을 질렀지만 내용은 흥미로웠다 — 학교의 오래된 통로들에 대한 낙서 같은 기록. 어딘가 쓸모가 있을 것 같다." }] },
+            { "text": "사서에게 신고한다", "outcomes": [{ "stats": { "intellect": 1 }, "housePoints": 3, "text": "사서가 집게로 책을 들어 옮기며 말했다. \"현명하네요. 지난주에 이 책이 5학년 손가락을 물었거든요.\"" }] },
+            { "text": "조용히 다른 서가로 간다", "outcomes": [{ "stats": { "stamina": 2 }, "text": "평화로운 독서 시간을 보냈다. 가끔은 호기심을 접는 것도 기술이다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_peeves_prank",
+      "title": "폴터가이스트의 물풍선",
+      "trigger": { "weekMin": 2, "chance": 0.4 },
+      "scenes": [
+        {
+          "text": "머리 위에서 킬킬거리는 소리. 학교의 말썽쟁이 폴터가이스트가 물풍선 세 개를 저글링하며 당신을 조준하고 있다.",
+          "choices": [
+            { "text": "당당하게 걸어간다 (허세)", "requirement": { "stats": { "courage": 12 } }, "outcomes": [{ "stats": { "courage": 2 }, "text": "폴터가이스트는 반응 없는 상대가 세상에서 제일 재미없다. 혀를 차며 다른 사냥감을 찾아 떠났다." }] },
+            { "text": "전속력으로 뛴다", "outcomes": [{ "stats": { "stamina": -5, "flying": 1 }, "text": "두 개는 피했다. 세 번째는… 뭐, 어차피 오늘 머리 감으려고 했다." }] },
+            { "text": "\"저기 교장 선생님이!\" 하고 외친다", "requirement": { "stats": { "charm": 12 } }, "outcomes": [{ "stats": { "charm": 2 }, "text": "폴터가이스트가 풍선을 껴안고 샹들리에 뒤로 숨었다. 거짓말이 이렇게 잘 통하다니, 조금 무서울 정도다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_owl_mail",
+      "title": "길 잃은 부엉이",
+      "trigger": { "weekMin": 3, "chance": 0.35 },
+      "scenes": [
+        {
+          "text": "아침 식사 시간, 늙은 부엉이 한 마리가 당신 접시에 불시착했다. 다리에 편지가 묶여 있는데 수신인이 번져서 안 보인다. 부엉이는 완전히 지쳐 보인다.",
+          "choices": [
+            { "text": "부엉이를 돌봐주고 부엉이장에 데려다준다", "outcomes": [{ "stats": { "charm": 2, "stamina": -3 }, "housePoints": 2, "text": "관리인이 고마워했다. 그 부엉이는 이후 당신을 볼 때마다 상냥하게 부리를 딱딱거린다. 아마 호의겠지." }] },
+            { "text": "편지 주인을 수소문한다", "requirement": { "stats": { "intellect": 10 } }, "outcomes": [{ "stats": { "intellect": 2 }, "galleons": 5, "text": "봉인 문양으로 주인을 찾아냈다. 답례로 갈레온 몇 닢. 탐정 소질이 있을지도." }] },
+            { "text": "베이컨만 지킨다", "outcomes": [{ "text": "부엉이는 당신의 베이컨을 노렸던 게 맞다. 접시를 사수했다. 부엉이의 원망 어린 눈빛은 덤." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_armor_song",
+      "title": "노래하는 갑옷",
+      "trigger": { "weekMin": 5, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "복도의 낡은 갑옷이 갑자기 오페라를 부르기 시작했다. 음정은 끔찍하지만 성량은 훌륭하다. 곧 수업 시간인데 갑옷은 2절에 돌입했다.",
+          "choices": [
+            { "text": "투구를 살짝 닫아준다", "outcomes": [{ "stats": { "courage": 1 }, "text": "노래가 웅얼거림으로 바뀌었다. 갑옷이 서운한 듯 어깨(?)를 늘어뜨렸다. 미안, 하지만 다들 수업이 있어." }] },
+            { "text": "박수를 쳐준다", "outcomes": [{ "stats": { "charm": 2 }, "text": "갑옷이 감격해서 커튼콜까지 했다. 지각했지만 '갑옷 공연 관람'은 교수도 처음 듣는 지각 사유라 그냥 웃고 넘어갔다." }] },
+            { "text": "변신술로 음량을 줄여본다", "requirement": { "stats": { "transfiguration": 18 } }, "outcomes": [{ "stats": { "transfiguration": 3 }, "housePoints": 4, "text": "갑옷의 성대(?)를 축소하는 데 성공했다. 지나가던 교수가 '응용력이 좋다'며 점수를 줬다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_homework_swap",
+      "title": "뒤바뀐 과제",
+      "trigger": { "weekMin": 4, "chance": 0.35 },
+      "scenes": [
+        {
+          "text": "과제를 내려는 순간, 두루마리가 낯설다. 펼쳐보니 다른 학생의 과제다 — 그리고 꽤 잘 썼다. 이름만 바꾸면… 아니, 잠깐. 내 과제는 그럼 어디에?",
+          "choices": [
+            { "text": "당장 주인을 찾아 바꾼다", "outcomes": [{ "stats": { "charm": 1 }, "housePoints": 3, "text": "주인은 사색이 되어 식당을 뒤지던 중이었다. 서로의 과제를 되찾았다. 정직 만세." }] },
+            { "text": "기억을 짜내서 과제를 새로 쓴다", "requirement": { "stats": { "intellect": 15 } }, "outcomes": [{ "stats": { "intellect": 3, "stamina": -6 }, "text": "점심을 반납하고 다시 썼다. 놀랍게도 첫 번째보다 잘 썼다. 마감의 힘이란." }] },
+            { "text": "교수에게 사정을 설명한다", "outcomes": [{ "text": "교수는 한숨을 쉬더니 하루 연장해 줬다. \"이런 일이 매년 있단다. 두루마리에 이름부터 쓰렴.\"" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_kitchen_smell",
+      "title": "수상한 파이 냄새",
+      "trigger": { "weekMin": 3, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "지하 복도에서 기막힌 파이 냄새가 난다. 커다란 과일 그림 근처, 벽 뒤에서 접시 부딪히는 소리가 들린다. 소문의 주방 입구일까?",
+          "choices": [
+            { "text": "그림을 이리저리 만져본다", "requirement": { "stats": { "courage": 10 } }, "outcomes": [{ "flags": { "found_kitchen": true }, "stats": { "courage": 2 }, "text": "그림 속 배를 간지럽히자 문이 열렸다! 주방 요정들이 파이를 쥐여주며 배웅했다. 이 위치, 기억해두자.", "galleons": 0 }] },
+            { "text": "냄새만 맡고 만족한다", "outcomes": [{ "stats": { "stamina": 1 }, "text": "후각으로 즐기는 디저트도 나름 괜찮다. 저녁 식사가 두 배로 맛있어졌다." }] },
+            { "text": "포지라면 알 것 같다 — 나중에 물어보자", "outcomes": [{ "flags": { "kitchen_hint": true }, "text": "주방 근처를 어슬렁거린다는 후플푸프 동급생이 떠올랐다. 다음에 만나면 물어봐야지." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_stuck_firstyear",
+      "title": "사라지는 계단에 낀 신입생",
+      "trigger": { "weekMin": 2, "chance": 0.35 },
+      "scenes": [
+        {
+          "text": "\"살려줘!\" 계단 중간의 '가짜 발판'에 1학년 하나가 허리까지 빠져 있다. 가방에서 잉크병이 굴러떨어져 계단을 데굴데굴 내려간다.",
+          "choices": [
+            { "text": "팔을 잡고 힘껏 끌어올린다", "outcomes": [{ "stats": { "stamina": -6, "courage": 2 }, "housePoints": 4, "text": "영차! 빠진 학생은 신발 한 짝을 계단에 헌납했지만 무사했다. 신발은 다음 날 갑옷이 신고 있었다." }] },
+            { "text": "공중부양 마법으로 살살 띄운다", "requirement": { "stats": { "charms": 20 } }, "outcomes": [{ "stats": { "charms": 3 }, "housePoints": 6, "text": "교과서적인 마법 사용이었다. 구조된 학생이 눈을 반짝이며 물었다. \"그거 몇 장에 나와?\"" }] },
+            { "text": "선생님을 부르러 간다", "outcomes": [{ "housePoints": 1, "text": "교수가 와서 꺼내줬다. 안전제일. 다만 그 학생은 한 교시 내내 계단에 껴 있었다고 두고두고 이야기한다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_seer_tea",
+      "title": "찻잎 점괘 소동",
+      "trigger": { "weekMin": 6, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "식당에서 상급생들이 찻잎 점을 보고 있다. 당신의 찻잔을 본 상급생이 갑자기 창백해졌다. \"이건… '큰 시련'의 모양인데.\" 주위가 술렁인다.",
+          "choices": [
+            { "text": "\"내가 보기엔 그냥 찻잎인데요\"", "requirement": { "stats": { "intellect": 14 } }, "outcomes": [{ "stats": { "intellect": 2 }, "text": "당신의 냉철한 반박에 점술 모임이 잠시 조용해졌다. 다음 날 그 '시련'은 양말 한 짝 분실로 판명됐다." }] },
+            { "text": "불안해하며 일주일 치 계획을 다시 짠다", "outcomes": [{ "stats": { "stamina": -4, "intellect": 1 }, "text": "과하게 대비했다. 아무 일도 없었다. 하지만 방 정리와 과제 선행은 남았으니 이득인가?" }] },
+            { "text": "\"더 자세히 봐주세요!\" (재미있다)", "outcomes": [{ "stats": { "charm": 2 }, "text": "점술 모임의 명예 회원이 됐다. 매주 당신의 찻잔에서 새로운 재앙이 발견되지만, 다들 즐거우니 됐다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_broom_rebellion",
+      "title": "반항하는 연습용 빗자루",
+      "trigger": { "weekMin": 3, "chance": 0.35 },
+      "scenes": [
+        {
+          "text": "비행 연습장의 낡은 빗자루가 당신의 '올라와' 명령을 3연속 무시했다. 옆 학생의 빗자루는 벌써 손에 착 붙었는데. 빗자루 끝이 왠지 비웃는 각도다.",
+          "choices": [
+            { "text": "단호하게 다시 명령한다", "requirement": { "stats": { "flying": 12 } }, "outcomes": [{ "stats": { "flying": 3, "courage": 1 }, "text": "네 번째 '올라와!'에 빗자루가 튀어올라 손바닥을 때렸다. 아팠지만 이겼다. 기세가 중요하다." }] },
+            { "text": "빗자루를 살살 달래본다", "outcomes": [{ "stats": { "charm": 2, "flying": 1 }, "text": "\"넌 좋은 빗자루야…\" 옆 학생이 이상하게 봤지만, 빗자루는 다섯 번째에 순순히 올라왔다. 칭찬은 빗자루도 춤추게 한다." }] },
+            { "text": "다른 빗자루로 슬쩍 바꾼다", "outcomes": [{ "stats": { "flying": 1 }, "text": "바꾼 빗자루는 협조적이었다. 원래 빗자루는 다음 학생의 명령도 무시하는 걸 보니, 당신 탓이 아니었다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_night_noise",
+      "title": "한밤의 이상한 소리",
+      "trigger": { "weekMin": 8, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "자정 무렵, 기숙사 창밖에서 긁는 소리가 난다. 다들 잠들었다. 소리는 규칙적으로, 점점 크게 들린다.",
+          "choices": [
+            { "text": "창문을 열고 확인한다", "requirement": { "stats": { "courage": 18 } }, "outcomes": [{ "stats": { "courage": 3 }, "flags": { "night_visitor": true }, "text": "커다란 부엉이가 창틀을 긁고 있었다. 다리에 묶인 쪽지: '금지된 복도를 조심해.' …보낸 이는 없다." }] },
+            { "text": "이불 속에서 아침까지 버틴다", "outcomes": [{ "stats": { "stamina": -5 }, "text": "한숨도 못 잤다. 아침에 보니 창틀에 발톱 자국만 남아 있었다. 영원히 정체를 모르는 게 나을 수도." }] },
+            { "text": "룸메이트를 깨운다", "outcomes": [{ "stats": { "charm": -1 }, "text": "룸메이트가 창문을 벌컥 열자 아무것도 없었다. \"…꿈꿨냐?\" 다음 날 아침까지 놀림받았다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_points_hourglass",
+      "title": "점수 모래시계 앞에서",
+      "trigger": { "weekMin": 5, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "현관홀의 기숙사 점수 모래시계 앞. 라이벌 기숙사 학생들이 자기 시계를 보며 환호하고 있다. 당신의 기숙사 시계는… 음, 노력 중이다.",
+          "choices": [
+            { "text": "\"두고 봐, 연말엔 우리가 위야\"", "outcomes": [{ "stats": { "courage": 2 }, "flags": { "points_rivalry": true }, "text": "선전포고했다. 이제 무를 수 없다. 어깨가 무거워졌지만 나쁘지 않은 무게다." }] },
+            { "text": "점수 획득 전략을 분석한다", "requirement": { "stats": { "intellect": 12 } }, "outcomes": [{ "stats": { "intellect": 2 }, "text": "수업 태도, 과제 품질, 교수 성향까지 정리한 '점수 공략 노트'가 완성됐다. 기숙사 게시판에 붙였더니 반응이 뜨겁다." }] },
+            { "text": "모래시계 유리를 닦아준다", "outcomes": [{ "stats": { "charm": 1 }, "housePoints": 1, "text": "관리인이 지나가다 그 모습을 봤다. \"…별난 아이군.\" 1점이 올라갔다. 세상에서 제일 사소한 1점." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_transfig_cat",
+      "title": "반쯤 변신한 찻잔",
+      "trigger": { "weekMin": 4, "chance": 0.35 },
+      "scenes": [
+        {
+          "text": "변신술 수업. 찻잔을 거북이로 바꾸는 과제인데, 당신의 찻잔은 다리 네 개가 달린 채 손잡이를 흔들며 교실을 뛰어다니고 있다. 반은 성공… 인가?",
+          "choices": [
+            { "text": "쫓아가서 마법을 마저 건다", "requirement": { "stats": { "transfiguration": 15 } }, "outcomes": [{ "stats": { "transfiguration": 3 }, "text": "달리는 표적에 마법 명중! 거북이가 된 찻잔은 어리둥절해했다. 교수가 '역동적 변신술'이라며 반쯤 웃었다." }] },
+            { "text": "먹이(각설탕)로 유인한다", "outcomes": [{ "stats": { "intellect": 2 }, "text": "찻잔은 각설탕에 관심을 보였다. 찻잔의 본능인가, 거북이의 본능인가. 어쨌든 잡았다." }] },
+            { "text": "교수에게 도움을 요청한다", "outcomes": [{ "stats": { "transfiguration": 1 }, "text": "교수가 한 번의 손짓으로 되돌렸다. \"절반의 성공은 성공의 절반이란다.\" 위로인지 아닌지 모르겠다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_herbology_bite",
+      "title": "물어뜯는 화분",
+      "trigger": { "weekMin": 3, "chance": 0.35 },
+      "scenes": [
+        {
+          "text": "온실 구석의 화분이 지나가는 학생들의 소매를 물어뜯고 있다. 스프라우트 교수는 잠시 자리를 비웠고, 화분 앞에는 '물지 않아요'라는 푯말이 있다. 명백한 허위 광고다.",
+          "choices": [
+            { "text": "장갑을 끼고 가지치기를 해준다", "requirement": { "stats": { "herbology": 15 } }, "outcomes": [{ "stats": { "herbology": 3 }, "housePoints": 5, "text": "웃자란 가지가 문제였다. 다듬어주자 화분이 얌전해졌다. 돌아온 교수가 감탄하며 점수를 줬다." }] },
+            { "text": "푯말을 '뭅니다'로 고쳐 쓴다", "outcomes": [{ "stats": { "intellect": 1, "charm": 1 }, "text": "정직한 푯말 덕에 피해자가 사라졌다. 교수가 보고 크게 웃었다. \"실용적인 해결책이구나.\"" }] },
+            { "text": "간식(말린 지렁이)을 던져준다", "outcomes": [{ "stats": { "herbology": 1 }, "text": "화분이 우물우물 씹더니 기분이 좋아졌다. 식물이 지렁이를 먹는 건지는 묻지 말자. 여긴 마법 온실이다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_password_forgot",
+      "title": "암호를 잊어버렸다",
+      "trigger": { "weekMin": 2, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "기숙사 입구 앞. 이번 주 암호가… 뭐였더라. '용의 발톱'? '발톱 달린 용'? 입구는 냉정하게 침묵을 지키고 있다. 통금 시간까지 10분.",
+          "choices": [
+            { "text": "가능한 조합을 전부 시도한다", "outcomes": [{ "stats": { "stamina": -3, "intellect": 1 }, "text": "열일곱 번째 시도 '용의 손톱'에서 문이 열렸다. 입구가 한숨을 쉬는 것 같았다." }] },
+            { "text": "다른 학생이 올 때까지 자연스럽게 기다린다", "outcomes": [{ "stats": { "charm": 1 }, "text": "5분 뒤 온 동급생 뒤에 슬쩍 붙어 들어갔다. \"너 또 잊었지.\" 들켰지만 들여보내 줬다." }] },
+            { "text": "메모 습관을 만들기로 결심한다", "requirement": { "stats": { "intellect": 10 } }, "outcomes": [{ "stats": { "intellect": 2 }, "flags": { "password_notebook": true }, "text": "이날 이후 암호 수첩(물론 암호로 적음)을 만들었다. 다시는 문 앞에서 떨지 않는다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_dada_boggart",
+      "title": "옷장 속의 무언가",
+      "trigger": { "weekMin": 10, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "빈 교실의 옷장이 덜컹거린다. 방어술 수업에서 들었다 — 어둠 속에서 두려움의 모습으로 변하는 생물이 낡은 가구에 숨어든다고. 문틈으로 차가운 기운이 샌다.",
+          "choices": [
+            { "text": "배운 대로 맞선다 — 웃음이 무기다", "requirement": { "stats": { "dada": 20 } }, "outcomes": [{ "stats": { "dada": 4, "courage": 3 }, "flags": { "faced_fear": true }, "text": "옷장이 열리고 당신의 두려움이 쏟아져 나왔다 — 하지만 우스꽝스러운 모자를 씌우는 상상 한 방에 그것은 연기처럼 흩어졌다. 심장은 아직도 뛰지만, 이겼다." }] },
+            { "text": "교수에게 알린다", "outcomes": [{ "stats": { "intellect": 1 }, "housePoints": 3, "text": "방어술 교수가 3분 만에 처리했다. \"신고 잘했다. 1학년이 혼자 상대할 건 아니지.\" 맞는 말이다." }] },
+            { "text": "문고리에 의자를 걸어두고 떠난다", "outcomes": [{ "stats": { "intellect": 1 }, "text": "임시방편이지만 효과적이었다. 다음 날 그 교실엔 '수리 중' 팻말이 붙었다. 누군가 처리했겠지. 아마도." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_broom_drill",
+      "title": "새벽 훈련 소집령",
+      "trigger": { "weekMin": 4, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "기숙사 게시판에 삐뚤빼뚤한 손글씨 공고가 붙었다. '새벽 비행 훈련 — 참가자 전원 환영. 근성 필수. — N.P.' 누라의 짓이다. 새벽 5시라는 글자가 유난히 크다.",
+          "choices": [
+            { "text": "간다. 근성이라면 있다", "outcomes": [{ "stats": { "flying": 3, "stamina": -8 }, "affinity": { "noura": 5 }, "text": "새벽 공기는 칼 같았고 훈련은 더했다. 하지만 착지할 때쯤 빗자루가 몸의 일부처럼 느껴졌다. 누라가 엄지를 들었다." }] },
+            { "text": "정중한 불참 쪽지를 남긴다", "outcomes": [{ "stats": { "intellect": 1 }, "affinity": { "noura": 1 }, "text": "'다음 기회에.' 누라의 답장: '다음은 내일 새벽 5시.' 집요하다." }] },
+            { "text": "공고 옆에 '오후반 개설 요청' 쪽지를 붙인다", "requirement": { "stats": { "charm": 15 } }, "outcomes": [{ "stats": { "charm": 2, "flying": 2 }, "affinity": { "noura": 3 }, "text": "다음 날 공고가 수정됐다. '오후반 신설 (반대했지만 수요 인정) — N.P.' 민주주의의 승리다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_ghost_census",
+      "title": "유령 인구조사 협조 요청",
+      "trigger": { "weekMin": 5, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "테오가 복도에서 붙잡았다. \"부탁이 있어. 동관 유령 두 분이 같은 복도를 쓰는데 서로 안 마주치려고 300년째 시간표를 조정 중이야. 중재자가 필요해. 산 사람 중에선 네가 제일 공정해 보여.\"",
+          "choices": [
+            { "text": "유령 시간표 중재에 나선다", "outcomes": [{ "stats": { "charm": 2, "intellect": 1 }, "affinity": { "theo": 5 }, "housePoints": 3, "text": "홀수 시간/짝수 시간 분할안이 타결됐다. 두 유령이 300년 만에 처음으로 서로에게 고개를 끄덕였다. 역사적 순간의 중재자가 됐다." }] },
+            { "text": "\"차라리 서로 인사하게 하는 건?\"", "requirement": { "stats": { "courage": 18 } }, "outcomes": [{ "stats": { "courage": 3 }, "affinity": { "theo": 6 }, "text": "정면 돌파 제안에 유령들이 얼어붙었다(비유). 어색한 침묵 후 — 한쪽이 먼저 웃음을 터뜨렸다. 300년 냉전이 시시하게 끝났다. 테오는 이 순간을 인명록 특별판에 실었다." }] },
+            { "text": "바빠서 다음에", "outcomes": [{ "text": "테오는 이해한다고 했다. 유령들은 아직도 시간표를 조정 중이라고 한다. 어차피 시간은 많은 분들이다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily_quill_debt",
+      "title": "깃펜 대여 사업",
+      "trigger": { "weekMin": 6, "chance": 0.3 },
+      "scenes": [
+        {
+          "text": "시험 기간이 다가오자 깃펜을 깜빡한 학생들이 속출한다. 당신의 가방엔 마침 여분 깃펜이 세 자루. 옆자리 학생이 간절한 눈으로 바라본다.",
+          "choices": [
+            { "text": "그냥 빌려준다", "outcomes": [{ "stats": { "charm": 2 }, "text": "\"고마워, 은인아!\" 깃펜은 잉크가 다 닳아 돌아왔지만, 호의는 이자가 붙어 돌아오는 법이다." }] },
+            { "text": "한 자루에 1갈레온 (합리적 가격)", "requirement": { "stats": { "charm": 10 } }, "outcomes": [{ "galleons": 3, "stats": { "charm": -1 }, "text": "세 자루 완판. 다만 '시험 기간 깃펜 장수'라는 별명이 붙었다. 상인의 길은 외롭다." }] },
+            { "text": "빌려주며 필기 공유를 부탁한다", "requirement": { "stats": { "intellect": 12 } }, "outcomes": [{ "stats": { "intellect": 2, "charm": 1 }, "text": "깃펜 세 자루로 필기 세 부를 확보했다. 등가교환이란 이런 것. 모두가 만족한 거래였다." }] }
+          ]
+        }
+      ]
+    }
+  ]
+}

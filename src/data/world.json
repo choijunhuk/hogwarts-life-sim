@@ -1,0 +1,122 @@
+{
+  "_comment": "세계관 고유명사·라벨 전부 여기. 오리지널 세계관으로 리스킨하려면 이 파일(+events/npcs/spells/items)만 교체하면 됨.",
+
+  "school": { "name": "호그와트", "fullName": "호그와트 마법학교" },
+
+  "subjects": {
+    "charms": { "name": "마법 주문학", "icon": "✨", "professor": "플리트윅 교수", "room": "주문학 교실" },
+    "potions": { "name": "마법약", "icon": "🧪", "professor": "스네이프 교수", "room": "지하 마법약 교실" },
+    "transfiguration": { "name": "변신술", "icon": "🐈", "professor": "맥고나걸 교수", "room": "변신술 교실" },
+    "dada": { "name": "어둠의 마법 방어술", "icon": "🛡️", "professor": "퀴렐 교수", "room": "방어술 교실" },
+    "flying": { "name": "비행술", "icon": "🧹", "professor": "후치 부인", "room": "연습 경기장" },
+    "herbology": { "name": "약초학", "icon": "🌿", "professor": "스프라우트 교수", "room": "온실" }
+  },
+
+  "derived": {
+    "courage": { "name": "용기", "icon": "🦁" },
+    "intellect": { "name": "지력", "icon": "📚" },
+    "charm": { "name": "매력", "icon": "💫" },
+    "stamina": { "name": "체력", "icon": "❤️" }
+  },
+
+  "houses": {
+    "gryffindor": { "name": "그리핀도르", "icon": "🦁", "color": "#a4392f", "accent": "#d4a017", "trait": "용기와 대담함", "passiveDesc": "용기 성장 +50%" },
+    "hufflepuff": { "name": "후플푸프", "icon": "🦡", "color": "#b8860b", "accent": "#2b2b2b", "trait": "성실함과 따뜻함", "passiveDesc": "체력 회복 +10" },
+    "ravenclaw": { "name": "래번클로", "icon": "🦅", "color": "#2c4a7c", "accent": "#8b6f47", "trait": "지혜와 재치", "passiveDesc": "지력 성장 +50%" },
+    "slytherin": { "name": "슬리데린", "icon": "🐍", "color": "#2a623d", "accent": "#aaaaaa", "trait": "야망과 기지", "passiveDesc": "갈레온 획득 +50%" }
+  },
+
+  "blood": {
+    "muggleborn": { "name": "머글 태생", "desc": "마법 세계가 처음이라 모든 게 신기하다. 책으로 따라잡는 중. (지력 +5, 시작 갈레온 적음)" },
+    "halfblood": { "name": "혼혈", "desc": "양쪽 세계를 다 안다. 사람 사이에서 균형 잡는 법도. (매력 +3, 용기 +2)" },
+    "pureblood": { "name": "순수혈통", "desc": "어릴 때부터 지팡이를 만져봤다. 집안의 기대가 무겁다. (주문학 +3, 시작 갈레온 많음)" }
+  },
+
+  "weekendActions": {
+    "library": { "name": "도서관", "icon": "📖", "desc": "지력이 오른다. 사서의 눈총은 덤." },
+    "quidditch": { "name": "퀴디치 연습장", "icon": "🧹", "desc": "직접 빗자루를 타고 스니치를 쫓는다 (3D). 체력 소모가 크다." },
+    "hogsmeade": { "name": "호그스미드", "icon": "🏘️", "desc": "3학기부터 방문 가능. 아이템을 살 수 있다." },
+    "commonroom": { "name": "기숙사 휴게실", "icon": "🛋️", "desc": "친구와 어울린다. 호감도가 오른다." },
+    "greenhouse": { "name": "온실", "icon": "🌿", "desc": "약초학이 오른다. 흙냄새가 옷에 밴다." },
+    "rest": { "name": "휴식", "icon": "😴", "desc": "체력을 크게 회복한다." }
+  },
+
+  "sortingQuestions": [
+    {
+      "q": "한밤중 복도에서 이상한 소리가 들린다. 당신은?",
+      "answers": [
+        { "text": "소리의 정체를 확인하러 간다", "weights": { "gryffindor": 3, "slytherin": 1 } },
+        { "text": "일단 친구를 깨워서 같이 간다", "weights": { "hufflepuff": 3, "gryffindor": 1 } },
+        { "text": "무슨 소리인지 책에서 찾아본다", "weights": { "ravenclaw": 3 } },
+        { "text": "모른 척한다. 아는 게 힘이 될 때 쓰자", "weights": { "slytherin": 3 } }
+      ]
+    },
+    {
+      "q": "시험 전날, 친구가 필기를 빌려달라고 한다.",
+      "answers": [
+        { "text": "당연히 빌려준다. 같이 붙어야지", "weights": { "hufflepuff": 3 } },
+        { "text": "빌려주고, 모르는 부분은 설명도 해준다", "weights": { "ravenclaw": 2, "hufflepuff": 2 } },
+        { "text": "빌려주되, 다음에 뭔가 받아낼 생각을 한다", "weights": { "slytherin": 3 } },
+        { "text": "\"필기? 난 그런 거 없는데\" (사실이다)", "weights": { "gryffindor": 3 } }
+      ]
+    },
+    {
+      "q": "가장 끌리는 마법은?",
+      "answers": [
+        { "text": "어둠의 마법을 막아내는 방어 주문", "weights": { "gryffindor": 3 } },
+        { "text": "무엇이든 원리를 파헤치는 변신술", "weights": { "ravenclaw": 3 } },
+        { "text": "천천히 생명을 기르는 약초 마법", "weights": { "hufflepuff": 3 } },
+        { "text": "사람의 마음을 움직이는 마법", "weights": { "slytherin": 3 } }
+      ]
+    },
+    {
+      "q": "당신이 가장 두려운 것은?",
+      "answers": [
+        { "text": "겁쟁이가 되는 것", "weights": { "gryffindor": 3 } },
+        { "text": "혼자 남겨지는 것", "weights": { "hufflepuff": 3 } },
+        { "text": "무지한 채로 사는 것", "weights": { "ravenclaw": 3 } },
+        { "text": "평범하게 잊혀지는 것", "weights": { "slytherin": 3 } }
+      ]
+    },
+    {
+      "q": "숲에서 갈림길을 만났다. 어느 길로?",
+      "answers": [
+        { "text": "가장 어두운 길. 뭔가 있을 것 같다", "weights": { "gryffindor": 2, "slytherin": 2 } },
+        { "text": "새소리가 들리는 밝은 길", "weights": { "hufflepuff": 3 } },
+        { "text": "지도를 꺼내 가장 합리적인 길을 고른다", "weights": { "ravenclaw": 3 } },
+        { "text": "누가 먼저 지나간 흔적이 있는 길", "weights": { "slytherin": 2, "ravenclaw": 1 } }
+      ]
+    }
+  ],
+
+  "examGrades": {
+    "O": { "name": "Outstanding", "ko": "최우수", "color": "#d4a017" },
+    "E": { "name": "Exceeds Expectations", "ko": "기대 이상", "color": "#5a8f5a" },
+    "A": { "name": "Acceptable", "ko": "무난함", "color": "#7a7aa0" },
+    "P": { "name": "Poor", "ko": "미흡", "color": "#a07a5a" },
+    "D": { "name": "Dreadful", "ko": "형편없음", "color": "#a05a5a" },
+    "T": { "name": "Troll", "ko": "트롤급", "color": "#666666" }
+  },
+
+  "endings": {
+    "head_student": { "title": "수석 입학생", "icon": "🏆", "description": "전 과목 우수한 성적. 교수들이 이름을 기억하는 1학년은 흔치 않다. 내년이 더 기대되는 학생." },
+    "duel_champion": { "title": "결투 챔피언", "icon": "⚡", "description": "세 번의 토너먼트, 전부 우승. 복도를 지나가면 상급생들도 수군거린다. \"쟤야, 그 1학년.\"" },
+    "hidden_secret": { "title": "금지된 비밀", "icon": "🗝️", "description": "아무도 모르는 학교의 비밀을 알아냈다. 이 이야기는 아직 끝나지 않았다 — 어쩌면 시작조차 아닐지도." },
+    "friendship": { "title": "잊지 못할 친구들", "icon": "🤝", "description": "성적표보다 소중한 걸 얻었다. 방학이 벌써부터 길게 느껴진다." },
+    "ordinary": { "title": "평범한 1학년", "icon": "🌙", "description": "특별한 사건 없이 무사히 1학년을 마쳤다. 하지만 호그와트에서 '평범'이란 것도 꽤 대단한 일이다." },
+    "expelled": { "title": "퇴학 위기", "icon": "📜", "description": "교장실에서 긴 면담이 있었다. '조건부 진급'이라는 단어가 오갔다. 여름 내내 반성문을 쓰게 됐다." }
+  },
+
+  "ui": {
+    "week": "주차",
+    "term": "학기",
+    "galleons": "갈레온",
+    "housePointsTitle": "기숙사 점수",
+    "newGame": "새 학기 시작",
+    "continue": "이어하기",
+    "reset": "데이터 초기화",
+    "proceedWeek": "1주 진행",
+    "hatMemory": "모자의 기억",
+    "hatMemoryDesc": "지난 회차의 기억이 남아 모든 스탯 +5로 시작한다."
+  }
+}

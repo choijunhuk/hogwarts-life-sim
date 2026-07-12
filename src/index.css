@@ -1,0 +1,123 @@
+/* ============================================================
+   전역 테마 — 마법학교 분위기: 어두운 밤하늘 배경 + 양피지 카드
+   에셋 없이 CSS 그라데이션만 사용. 기숙사 컬러는 CSS 변수로 주입.
+   ============================================================ */
+
+/* 결정 사항: 세리프 폰트는 시스템 폰트 스택 사용 (외부 폰트 로드 없음).
+   교체하려면 아래 --font-serif만 바꾸면 됨. */
+:root {
+  --font-serif: 'Songmyung', 'Nanum Myeongjo', Georgia, 'Times New Roman', serif;
+  --parchment: #f0e6d2;
+  --parchment-dark: #e2d3b3;
+  --ink: #2b2116;
+  --ink-soft: #5a4a35;
+  --night-1: #0d0f1e;
+  --night-2: #1a1f38;
+  --gold: #d4a017;
+  --house-color: #a4392f;  /* 기숙사 결정 후 JS에서 덮어씀 */
+  --house-accent: #d4a017;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  /* 밤하늘 그라데이션 + 은은한 별빛(radial 반복) */
+  background:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.5), transparent 40%),
+    radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.4), transparent 40%),
+    radial-gradient(1.5px 1.5px at 45% 70%, rgba(255,255,255,0.3), transparent 40%),
+    radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.4), transparent 40%),
+    linear-gradient(170deg, var(--night-1) 0%, var(--night-2) 60%, #241a2e 100%);
+  background-attachment: fixed;
+  color: var(--parchment);
+  font-family: var(--font-serif);
+  line-height: 1.6;
+  word-break: keep-all; /* 한국어 어절 단위 줄바꿈 */
+}
+
+#root {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: var(--font-serif);
+  cursor: pointer;
+  border: 1px solid var(--gold);
+  background: linear-gradient(180deg, rgba(212,160,23,0.15), rgba(212,160,23,0.05));
+  color: var(--parchment);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  transition: background 0.2s, transform 0.1s;
+}
+button:hover:not(:disabled) { background: rgba(212,160,23,0.3); transform: translateY(-1px); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+input[type="text"] {
+  font-family: var(--font-serif);
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  color: var(--parchment);
+  padding: 10px 14px;
+  font-size: 1.05rem;
+}
+
+/* 양피지 카드 — 이벤트 텍스트/성적표 등 "종이" 느낌 영역 */
+.parchment {
+  background: linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 24px 28px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5), inset 0 0 40px rgba(139,111,71,0.15);
+}
+
+/* 밤하늘 위 반투명 패널 — HUD/선택 카드용 */
+.panel {
+  background: rgba(13, 15, 30, 0.7);
+  border: 1px solid rgba(212,160,23,0.35);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+/* 씬 전환 페이드 — 씬 컴포넌트 최상위에 부여 */
+.scene {
+  animation: fadeIn 0.45s ease;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+h1, h2, h3 { font-weight: 600; letter-spacing: 0.02em; }
+
+/* 스탯 변화 플로팅 텍스트 (+2 ✨) */
+.floating-stat {
+  position: fixed;
+  pointer-events: none;
+  font-size: 0.95rem;
+  color: var(--gold);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  animation: floatUp 1.4s ease-out forwards;
+  z-index: 100;
+}
+@keyframes floatUp {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-42px); }
+}

@@ -1,0 +1,164 @@
+{
+  "_comment": "주문 12종 — school 스탯이 learnAt에 도달하면 자동 습득. duel 있는 주문만 결투 장착 가능. effect: stun(상대 1턴 스킵), disarm(상대 공격력 -30%, 2턴), counter(방어 성공 시 반사)",
+  "spells": [
+    {
+      "id": "lumos",
+      "name": "루모스",
+      "incantation": "Lumos",
+      "school": "charms",
+      "learnAt": 10,
+      "description": "지팡이 끝에 불을 밝힌다. 마법사의 손전등."
+    },
+    {
+      "id": "wingardium",
+      "name": "윙가르디움 레비오사",
+      "incantation": "Wingardium Leviosa",
+      "school": "charms",
+      "learnAt": 20,
+      "description": "물체를 공중에 띄운다. 발음이 틀리면 아무 일도 일어나지 않는다."
+    },
+    {
+      "id": "alohomora",
+      "name": "알로호모라",
+      "incantation": "Alohomora",
+      "school": "charms",
+      "learnAt": 35,
+      "description": "잠긴 문을 연다. 사용처는… 본인 책임."
+    },
+    {
+      "id": "incendio",
+      "name": "인센디오",
+      "incantation": "Incendio",
+      "school": "charms",
+      "learnAt": 55,
+      "description": "불꽃을 일으킨다. 결투에서는 견제용 화염탄.",
+      "duel": { "power": 12, "accuracy": 0.8, "type": "attack" }
+    },
+    {
+      "id": "petrificus",
+      "name": "페트리피쿠스 토탈루스",
+      "incantation": "Petrificus Totalus",
+      "school": "transfiguration",
+      "learnAt": 30,
+      "description": "전신을 묶는 속박 마법. 명중하면 상대가 한 턴을 잃는다.",
+      "duel": { "power": 6, "accuracy": 0.55, "type": "debuff", "effect": "stun" }
+    },
+    {
+      "id": "verto_avis",
+      "name": "베르토 아비스",
+      "incantation": "Verto Avis",
+      "school": "transfiguration",
+      "learnAt": 50,
+      "description": "허공에서 새 떼를 만들어 날린다. 부리들이 꽤 아프다.",
+      "duel": { "power": 14, "accuracy": 0.75, "type": "attack" }
+    },
+    {
+      "id": "expelliarmus",
+      "name": "익스펠리아르무스",
+      "incantation": "Expelliarmus",
+      "school": "dada",
+      "learnAt": 25,
+      "description": "무장해제 주문. 상대의 지팡이를 흔들어 공격력을 떨어뜨린다. 결투의 기본기.",
+      "duel": { "power": 10, "accuracy": 0.85, "type": "debuff", "effect": "disarm" }
+    },
+    {
+      "id": "protego",
+      "name": "프로테고",
+      "incantation": "Protego",
+      "school": "dada",
+      "learnAt": 35,
+      "description": "방패 마법. 다음 공격을 막고, 막아낸 위력 일부를 되돌린다.",
+      "duel": { "power": 0, "accuracy": 1, "type": "shield", "effect": "counter" }
+    },
+    {
+      "id": "stupefy",
+      "name": "스투페파이",
+      "incantation": "Stupefy",
+      "school": "dada",
+      "learnAt": 50,
+      "description": "기절 광선. 결투 클럽의 주력 공격 주문.",
+      "duel": { "power": 18, "accuracy": 0.7, "type": "attack" }
+    },
+    {
+      "id": "riddikulus",
+      "name": "리딕큘러스",
+      "incantation": "Riddikulus",
+      "school": "dada",
+      "learnAt": 65,
+      "description": "두려움을 웃음으로 바꾼다. 결투에서는 상대의 집중을 무너뜨린다.",
+      "duel": { "power": 8, "accuracy": 0.9, "type": "debuff", "effect": "disarm" }
+    },
+    {
+      "id": "herbivicus",
+      "name": "허비비쿠스",
+      "incantation": "Herbivicus",
+      "school": "herbology",
+      "learnAt": 40,
+      "description": "덩굴을 급성장시켜 상대의 발을 묶는다. 온실에서 배운 실전 기술.",
+      "duel": { "power": 8, "accuracy": 0.6, "type": "debuff", "effect": "stun" }
+    },
+    {
+      "id": "episkey",
+      "name": "에피스키",
+      "incantation": "Episkey",
+      "school": "potions",
+      "learnAt": 45,
+      "description": "가벼운 상처를 치유한다. 마법약 지식이 있어야 몸을 다루는 법도 안다.",
+      "duel": { "power": 15, "accuracy": 1, "type": "heal" }
+    },
+    {
+      "id": "glacius",
+      "name": "글라시우스",
+      "incantation": "Glacius",
+      "school": "potions",
+      "learnAt": 55,
+      "description": "얼어붙는 냉기를 쏜다. 약재의 성질을 알면 온도도 다룰 수 있다.",
+      "duel": { "power": 16, "accuracy": 0.75, "type": "attack" }
+    },
+    {
+      "id": "accio",
+      "name": "아씨오",
+      "incantation": "Accio",
+      "school": "charms",
+      "learnAt": 65,
+      "description": "소환 마법. 결투에서는 상대의 방패 너머 지팡이를 직접 잡아챈다 — 방어를 관통한다.",
+      "duel": { "power": 12, "accuracy": 0.8, "type": "attack", "effect": "pierce" }
+    },
+    {
+      "id": "reducto",
+      "name": "리덕토",
+      "incantation": "Reducto",
+      "school": "transfiguration",
+      "learnAt": 65,
+      "description": "물체를 산산조각 내는 폭파 저주. 빗나가면 크게 아프다 — 벽이.",
+      "duel": { "power": 22, "accuracy": 0.55, "type": "attack" }
+    },
+    {
+      "id": "impedimenta",
+      "name": "임페디멘타",
+      "incantation": "Impedimenta",
+      "school": "dada",
+      "learnAt": 72,
+      "description": "상대의 움직임을 묶는 방해 저주. 스투페파이보다 어렵지만 확실하다.",
+      "duel": { "power": 10, "accuracy": 0.6, "type": "debuff", "effect": "stun" }
+    },
+    {
+      "id": "silencio",
+      "name": "실렌시오",
+      "incantation": "Silencio",
+      "school": "charms",
+      "learnAt": 82,
+      "description": "침묵 마법. 영창을 봉인당한 상대의 주문은 눈에 띄게 무뎌진다.",
+      "duel": { "power": 6, "accuracy": 0.85, "type": "debuff", "effect": "disarm" }
+    },
+    {
+      "id": "levicorpus",
+      "name": "레비코르푸스",
+      "incantation": "Levicorpus",
+      "school": "dada",
+      "learnAt": 85,
+      "description": "상대를 공중에 매달아 기력을 앗아온다. 빼앗은 힘의 절반이 내 것이 된다.",
+      "duel": { "power": 14, "accuracy": 0.7, "type": "attack", "effect": "drain" }
+    }
+  ]
+}

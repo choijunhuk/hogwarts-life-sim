@@ -1,0 +1,103 @@
+{
+  "_comment": "아이템 정의 — shop:true면 호그스미드 판매. effect는 Outcome 스키마 재사용, consumable이면 사용 시 소멸. 이벤트 보상 아이템도 여기 등재해 가방에서 설명이 보이게.",
+  "items": [
+    {
+      "id": "butterbeer",
+      "name": "버터맥주",
+      "icon": "🍺",
+      "description": "따끈하고 달콤한 명물. 마시면 몸이 사르르 풀린다.",
+      "price": 6,
+      "shop": true,
+      "consumable": true,
+      "effect": { "stats": { "stamina": 20 } }
+    },
+    {
+      "id": "choco_frog",
+      "name": "개구리 초콜릿",
+      "icon": "🐸",
+      "description": "폴짝 뛰는 초콜릿. 유명 마법사 카드가 덤으로 들어 있다.",
+      "price": 4,
+      "shop": true,
+      "consumable": true,
+      "effect": { "stats": { "stamina": 8, "charm": 1 } }
+    },
+    {
+      "id": "quill_set",
+      "name": "고급 깃펜 세트",
+      "icon": "✒️",
+      "description": "필기가 잘 되면 공부도 잘 된다. 아마도.",
+      "price": 10,
+      "shop": true,
+      "consumable": true,
+      "effect": { "stats": { "intellect": 3 } }
+    },
+    {
+      "id": "broom_wax",
+      "name": "빗자루 왁스",
+      "icon": "🧴",
+      "description": "자루가 매끈하면 바람을 덜 탄다. 비행 감각이 좋아진다.",
+      "price": 10,
+      "shop": true,
+      "consumable": true,
+      "effect": { "stats": { "flying": 3 } }
+    },
+    {
+      "id": "courage_candy",
+      "name": "용기 사탕",
+      "icon": "🍬",
+      "description": "혀가 찌릿한 계피맛. 먹고 나면 뭐든 할 수 있을 것 같다.",
+      "price": 8,
+      "shop": true,
+      "consumable": true,
+      "effect": { "stats": { "courage": 3 } }
+    },
+    {
+      "id": "owl_treats",
+      "name": "부엉이 간식 주머니",
+      "icon": "🦉",
+      "description": "부엉이장 단골이 되는 지름길. 새 친구들의 호감은 사람에게도 옮는다.",
+      "price": 7,
+      "shop": true,
+      "consumable": true,
+      "effect": { "stats": { "charm": 2 } }
+    },
+    {
+      "id": "knit_scarf",
+      "name": "손뜨개 목도리",
+      "icon": "🧣",
+      "description": "집에서 온 크리스마스 선물. 촌스럽지만 세상에서 제일 따뜻하다.",
+      "price": 0,
+      "shop": false,
+      "consumable": false
+    },
+    {
+      "id": "lake_herb",
+      "name": "호숫가 마법 약초",
+      "icon": "🌸",
+      "description": "봄 소풍에서 채집한 물망초 닮은 약초. 스프라우트 교수가 좋아할 물건.",
+      "price": 0,
+      "shop": false,
+      "consumable": true,
+      "effect": { "stats": { "herbology": 3 }, "text": "표본을 정리하며 약초학 지식이 늘었다." }
+    },
+    {
+      "id": "forest_moss",
+      "name": "금지된 숲 이끼",
+      "icon": "🍀",
+      "description": "숲 가장자리에서 뜯어 온 과제 재료.",
+      "price": 0,
+      "shop": false,
+      "consumable": true,
+      "effect": { "stats": { "herbology": 2, "potions": 1 } }
+    },
+    {
+      "id": "old_wand_core",
+      "name": "오래된 지팡이 심",
+      "icon": "🪶",
+      "description": "익명의 선배가 남긴 부적. '언젠가 네가 고를 차례가 온다.'",
+      "price": 0,
+      "shop": false,
+      "consumable": false
+    }
+  ]
+}

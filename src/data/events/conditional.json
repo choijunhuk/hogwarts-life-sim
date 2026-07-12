@@ -1,0 +1,187 @@
+{
+  "_comment": "조건부 심화 이벤트 10개 — 스탯/플래그/주문 조건 발동. cond_corridor 1→2→3 체인이 히든 엔딩('금지된 비밀') 루트. priority 높게 줘서 조건 맞으면 일상 이벤트보다 우선.",
+  "events": [
+    {
+      "id": "cond_corridor_1",
+      "title": "금지된 복도 — 잠긴 문",
+      "trigger": { "weekMin": 11, "chance": 0.7, "priority": 10, "requirement": { "stats": { "courage": 25 }, "flags": { "night_visitor": true } } },
+      "scenes": [
+        {
+          "text": "'금지된 복도를 조심해.' — 그 쪽지가 계속 마음에 걸렸다. 그리고 지금, 우연히 그 복도 앞에 서 있다. 낡은 문 아래로 희미한 초록빛이 새어 나온다. 분명 출입 금지라고 했다. 분명히."
+        },
+        {
+          "text": "문손잡이가 차갑다. 빛이 심장 박동처럼 깜빡인다.",
+          "choices": [
+            { "text": "잠금 해제 주문을 시도한다", "requirement": { "spells": ["alohomora"] }, "outcomes": [{ "flags": { "secret_1": true }, "stats": { "courage": 3 }, "scheduleEvent": { "eventId": "cond_corridor_2", "week": 20 }, "text": "찰칵. 문틈으로 보인 것은 바닥에 그려진 거대한 마법진 — 그리고 발소리! 얼른 문을 닫고 몸을 숨겼다. 관리인이 지나갈 때까지 숨도 못 쉬었다. 저 마법진은 대체 뭐지?" }] },
+            { "text": "문틈으로 들여다보기만 한다", "outcomes": [{ "flags": { "secret_peeked": true }, "stats": { "courage": 1, "intellect": 1 }, "scheduleEvent": { "eventId": "cond_corridor_2", "week": 21 }, "text": "초록빛 속에서 원형의 무늬가 언뜻 보였다. 확실치 않다. 하지만 잊을 수도 없다." }] },
+            { "text": "여기까지. 발길을 돌린다", "outcomes": [{ "stats": { "intellect": 1 }, "text": "규칙엔 이유가 있는 법이다. …그렇게 되뇌며 돌아섰지만, 초록빛이 눈에 남았다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_corridor_2",
+      "title": "금지된 복도 — 마법진의 정체",
+      "trigger": { "weekMin": 37, "_comment": "자연 발동 안 됨 — corridor_1의 scheduleEvent로만 진입" },
+      "scenes": [
+        {
+          "text": "도서관에서 그 무늬를 찾아 헤맨 지 몇 주. 마침내 「고대 봉인술 개론」 구석에서 비슷한 그림을 발견했다 — '수호진(守護陣): 무언가를 가두는 게 아니라, 지키기 위한 진.' 그렇다면 그 방은 감옥이 아니라 금고다."
+        },
+        {
+          "text": "책장을 넘기는데 누군가 어깨 너머로 책을 들여다본다. 5학년 반장, 말로우 티크다. \"…그 책, 1학년이 볼 만한 건 아닌데.\"",
+          "choices": [
+            { "text": "솔직하게 본 것을 털어놓는다", "requirement": { "stats": { "courage": 30 } }, "outcomes": [{ "flags": { "secret_2": true }, "affinity": { "marlow": 8 }, "scheduleEvent": { "eventId": "cond_corridor_3", "week": 31 }, "text": "말로우는 한참 침묵하더니 목소리를 낮췄다. \"그걸 봤단 말이지. …좋아, 못 들은 걸로 해줄 테니 하나만 약속해. 보름달 밤엔 그 근처에 가지 마. 진이 제일 얇아지는 날이니까.\" — 즉, 그날 뭔가를 볼 수 있다는 뜻이다." }] },
+            { "text": "\"그냥 그림이 예뻐서요\" 하고 둘러댄다", "outcomes": [{ "flags": { "secret_2": true }, "scheduleEvent": { "eventId": "cond_corridor_3", "week": 32 }, "stats": { "charm": 1 }, "text": "말로우는 믿지 않는 눈치였지만 더 묻지 않았다. 대신 떠나며 혼잣말처럼 말했다. \"…보름달 밤엔 방에 있어라.\" 힌트를 준 걸까, 경고한 걸까." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_corridor_3",
+      "title": "금지된 복도 — 보름달의 진실",
+      "trigger": { "weekMin": 37, "_comment": "corridor_2의 scheduleEvent로만 진입" },
+      "scenes": [
+        {
+          "text": "보름달이 뜬 밤. 결국 왔다. 금지된 복도의 문은 — 열려 있다. 방 안, 수호진의 초록빛이 달빛과 겹치며 반투명해졌고, 진 중앙에 떠 있는 것이 보인다. 아주 오래된 모자 하나. 배정 모자와 꼭 닮았지만, 훨씬 낡고… 조용하다."
+        },
+        {
+          "text": "그때 등 뒤에서 낮은 목소리. \"결국 왔군.\" — 교장 선생님이다. 도망칠 곳은 없다.",
+          "choices": [
+            { "text": "\"저 모자는 뭔가요?\" 정면으로 묻는다", "requirement": { "stats": { "courage": 40 } }, "outcomes": [{ "flags": { "secret_complete": true }, "stats": { "courage": 5, "intellect": 3 }, "housePoints": -10, "text": "교장은 뜻밖에도 웃었다. \"배정 모자를 만들 때 실패한 첫 번째 시제품이란다. 학생의 마음을 읽는 게 아니라 — 삼켜버렸지. 그래서 여기 잠들어 있는 거다.\" 벌점 10점. 그리고 덧붙였다. \"하지만 여기까지 스스로 알아낸 1학년은 40년 만에 처음이구나. 그 호기심, 잘 기르면 대단한 게 될 거다.\" — 학교의 비밀 하나가, 당신의 것이 됐다." }] },
+            { "text": "고개 숙여 사과부터 한다", "outcomes": [{ "flags": { "secret_complete": true, "secret_humble": true }, "stats": { "intellect": 2 }, "housePoints": -5, "text": "교장은 조용히 문을 닫으며 말했다. \"사과는 받으마. 그리고 — 본 것은 잊지 않아도 된다. 비밀은 벌이 아니라 책임이란다.\" 벌점 5점과 함께, 무거운 비밀 하나를 얻었다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_forest_edge",
+      "title": "금지된 숲의 가장자리",
+      "trigger": { "weekMin": 15, "chance": 0.5, "priority": 8, "requirement": { "stats": { "courage": 30, "herbology": 20 } } },
+      "scenes": [
+        {
+          "text": "약초학 심화 과제 재료가 하필 숲 가장자리에서만 자란다. '가장자리는 괜찮다'는 상급생의 말과 '숲은 전부 금지'라는 규정 사이. 나무들 사이는 낮인데도 어둑하다.",
+          "choices": [
+            { "text": "빠르게 채집하고 빠진다", "outcomes": [{ "stats": { "herbology": 4, "courage": 3 }, "items": { "add": ["forest_moss"] }, "flags": { "forest_visited": true }, "text": "이끼를 뜯는 동안 숲 깊은 곳에서 나뭇가지 부러지는 소리가 두 번 났다. 세 번째 소리는 듣지 않고 뛰었다. 과제 재료는 확보했다." }] },
+            { "text": "켄타우로스 흔적을 발견하고 따라가 본다", "requirement": { "stats": { "courage": 40 } }, "outcomes": [{ "stats": { "courage": 5, "intellect": 2 }, "flags": { "forest_visited": true, "met_centaur": true }, "text": "발굽 자국 끝에서 그와 마주쳤다. 켄타우로스는 당신을 오래 내려다보더니 말했다. \"별이 네게 분주한 한 해를 예고하는군, 망아지야.\" 그리고 사라졌다. 무슨 뜻인지는 몰라도, 평생 잊지 못할 것이다." }] },
+            { "text": "역시 규정대로. 교수에게 재료를 요청한다", "outcomes": [{ "stats": { "herbology": 2 }, "housePoints": 2, "text": "스프라우트 교수가 온실 재고에서 내어줬다. \"물어봐 준 게 기특하네. 숲은 농담이 안 통하는 곳이거든.\"" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_kitchen_feast",
+      "title": "주방 요정들의 초대",
+      "trigger": { "weekMin": 10, "chance": 0.6, "priority": 8, "requirement": { "flags": { "found_kitchen": true } } },
+      "scenes": [
+        {
+          "text": "주방 입구를 알아낸 뒤로, 요정들이 당신을 기억한다. 오늘은 아예 안으로 초대받았다. 수백 개의 냄비가 스스로 끓고 있는 장관. 요정 하나가 팔을 잡아끈다. \"신메뉴 시식을 부탁드려도 될까요!\"",
+          "choices": [
+            { "text": "전 메뉴 성실 시식 (직업 정신)", "outcomes": [{ "stats": { "stamina": 12, "charm": 2 }, "text": "열두 접시를 비웠다. 요정들이 감동의 눈물을 흘렸다. 당분간 저녁 식탁에 당신 몫의 디저트가 하나 더 올라온다." }] },
+            { "text": "요리 마법을 어깨너머로 배운다", "requirement": { "stats": { "intellect": 20 } }, "outcomes": [{ "stats": { "intellect": 3, "charms": 2 }, "text": "칼질하는 마법, 간 맞추는 마법… 교과서에 없는 실전 마법의 보고였다. 요정들은 좋은 스승이다." }] },
+            { "text": "친구들 몫의 간식을 부탁한다", "outcomes": [{ "affinity": { "roan": 5, "posy": 5, "wren": 5 }, "stats": { "charm": 1 }, "text": "파이 꾸러미를 안고 휴게실로 개선장군처럼 입성했다. 오늘 밤 당신의 인기는 역대 최고치다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_gift_sender",
+      "title": "익명의 선물, 두 번째 편지",
+      "trigger": { "weekMin": 20, "chance": 0.6, "priority": 8, "requirement": { "flags": { "mystery_gift": true }, "stats": { "intellect": 30 } } },
+      "scenes": [
+        {
+          "text": "크리스마스의 그 이론서 — 다 읽었다. 그리고 마지막 장을 덮는 순간, 속표지의 글씨가 새로 떠올랐다. '여기까지 읽었다면, 재능은 진짜라는 뜻이다. 4층 서쪽 창가, 세 번째 벽돌.'",
+          "choices": [
+            { "text": "당장 4층으로 간다", "outcomes": [{ "stats": { "intellect": 4, "courage": 2 }, "items": { "add": ["old_wand_core"] }, "flags": { "gift_solved": true }, "text": "벽돌 뒤 빈 공간에 작은 상자가 있었다. 안에는 오래된 지팡이 심 하나와 쪽지: '내 1학년 때의 부적이다. 다음 주인에게 전해라 — 언젠가 네가 고를 차례가 온다.' 발신인은 끝내 알 수 없었다." }] },
+            { "text": "함정일 수 있다 — 렌에게 상의한다", "requirement": { "affinity": { "wren": 30 } }, "outcomes": [{ "stats": { "intellect": 3 }, "affinity": { "wren": 6 }, "flags": { "gift_solved": true }, "text": "렌이 필적을 분석했다. \"이 서체… 30년 전 졸업생 명부에서 봤어.\" 둘이서 찾아간 벽돌 뒤엔 지팡이 심과 쪽지. 미스터리는 풀렸지만 발신인의 이름은 렌과 둘만의 비밀로 하기로 했다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_prodigy_charms",
+      "title": "주문학 교수의 특별 과제",
+      "trigger": { "weekMin": 13, "chance": 0.6, "priority": 7, "requirement": { "stats": { "charms": 45 } } },
+      "scenes": [
+        {
+          "text": "수업이 끝난 뒤, 주문학 교수가 당신을 불렀다. \"자네 나이에 이 정도 손목 스냅은 흔치 않네. 심심하면 — 이걸 연습해 보게.\" 교수가 건넨 양피지엔 2학년 과정의 주문이 적혀 있다.",
+          "choices": [
+            { "text": "일주일 안에 마스터해서 보여드린다", "outcomes": [{ "stats": { "charms": 5, "stamina": -8 }, "housePoints": 10, "flags": { "charms_prodigy": true }, "text": "빈 교실에서 밤마다 연습했다. 시연을 본 교수가 손뼉을 쳤다. \"내년 자네 학년 수업은 지루하겠군!\" 10점 획득." }] },
+            { "text": "감사하지만 기본기에 집중하겠다고 답한다", "outcomes": [{ "stats": { "charms": 2, "intellect": 2 }, "text": "교수가 고개를 끄덕였다. \"그것도 재능이지. 서두르지 않는 것 말이야.\" 양피지는 책갈피 속에 고이 접어뒀다. 언젠가 쓸 날이 온다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_moonlit_duel",
+      "title": "한밤의 비공식 결투 신청",
+      "trigger": { "weekMin": 22, "chance": 0.6, "priority": 8, "requirement": { "spells": ["expelliarmus", "protego"] } },
+      "scenes": [
+        {
+          "text": "베개 밑에서 쪽지가 나왔다. '자정, 트로피 전시실. 실력을 확인하고 싶다. — I.V.' 이드리스다. 비공식 결투는 명백한 교칙 위반. 하지만 무장해제와 방패 주문을 익힌 지금, 도망칠 이유도 없다.",
+          "choices": [
+            { "text": "나간다. 정정당당하게", "outcomes": [{ "stats": { "courage": 4, "dada": 3 }, "flags": { "midnight_duel": true }, "text": "트로피 전시실에서 다섯 합을 겨뤘다. 승부가 나기 전에 관리인의 발소리 — 둘은 반대 방향으로 흩어졌다. 다음 날 이드리스가 스쳐 지나가며 말했다. \"…나쁘지 않았어.\" 그 녀석 기준으로는 극찬이다." }] },
+            { "text": "쪽지에 답장을 쓴다: '토너먼트에서 보자'", "outcomes": [{ "stats": { "intellect": 2, "courage": 1 }, "flags": { "duel_promise": true }, "text": "규칙 안에서 이기는 게 진짜 승리다. 다음 날 이드리스는 코웃음을 쳤지만, 그 눈은 분명 토너먼트 대진표를 보고 있었다." }] },
+            { "text": "무시하고 잔다", "outcomes": [{ "stats": { "stamina": 8 }, "text": "잠이 보약이다. 이드리스는 일주일쯤 더 재수 없게 굴었지만, 그게 뭐 새로운 일도 아니고." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_broom_race",
+      "title": "새벽의 빗자루 경주",
+      "trigger": { "weekMin": 25, "chance": 0.6, "priority": 7, "requirement": { "stats": { "flying": 40 } } },
+      "scenes": [
+        {
+          "text": "퀴디치 연습장 단골들 사이에서 당신의 비행 실력이 화제가 됐다. 새벽 연습 모임의 상급생이 제안한다. \"호수 한 바퀴, 비공식 기록 재기. 낄래?\" 새벽 공기가 차고 달다.",
+          "choices": [
+            { "text": "전력으로 난다", "outcomes": [{ "stats": { "flying": 5, "stamina": -12, "courage": 2 }, "flags": { "broom_racer": true }, "text": "수면에 닿을 듯 낮게, 물안개를 찢으며 날았다. 1학년 비공식 기록 경신. 상급생들이 휘파람을 불었다. \"내년에 퀴디치 선발전 꼭 나와라.\"" }] },
+            { "text": "기록보다 안전한 코스 연습", "outcomes": [{ "stats": { "flying": 3 }, "text": "무리하지 않는 비행도 실력이다. 코너링이 눈에 띄게 부드러워졌다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_reducto_wall",
+      "title": "무너진 벽 뒤의 방",
+      "trigger": { "weekMin": 26, "chance": 0.55, "priority": 8, "requirement": { "spells": ["reducto"] } },
+      "scenes": [
+        {
+          "text": "변신술 심화 연습 중 리덕토가 빗나가 낡은 벽을 뚫었다. 그런데 — 벽 뒤에 방이 있다. 먼지 쌓인 책상, 빈 초상화 액자, 그리고 '출입 금지: 1854' 팻말. 170년 전에 봉인된 교실이다.",
+          "choices": [
+            { "text": "들어가서 살펴본다", "requirement": { "stats": { "courage": 35 } }, "outcomes": [{ "stats": { "courage": 3, "intellect": 3 }, "galleons": 15, "flags": { "sealed_classroom": true }, "text": "책상 서랍에서 옛 금화 몇 닢과 1854년의 수업 노트를 찾았다. 노트 마지막 장: '이 교실은 시험 문제를 미리 맞히는 학생이 나와서 폐쇄한다.' …시대를 앞서간 교실이었다." }] },
+            { "text": "교수에게 보고한다 (벽 포함)", "outcomes": [{ "stats": { "intellect": 1 }, "housePoints": 5, "flags": { "sealed_classroom": true }, "text": "교수가 벽 수리보다 방 발견에 더 흥분했다. \"170년 만의 재발견이야!\" 벌점 대신 점수를 받았다. 리덕토 오발은 없던 일이 됐다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_accio_lost",
+      "title": "분실물 대소환의 날",
+      "trigger": { "weekMin": 28, "chance": 0.55, "priority": 7, "requirement": { "spells": ["accio"] } },
+      "scenes": [
+        {
+          "text": "아씨오를 익혔다는 소문이 퍼지자 분실물 의뢰가 쇄도했다. 잃어버린 깃펜, 사라진 두꺼비, 소파 밑 어딘가의 반지… 접수 목록이 두루마리 하나를 넘겼다.",
+          "choices": [
+            { "text": "하루를 통째로 바쳐 전부 소환한다", "outcomes": [{ "stats": { "charms": 4, "stamina": -10 }, "galleons": 12, "housePoints": 5, "affinity": { "posy": 3, "roan": 3 }, "text": "아씨오 47연발. 두꺼비는 커튼봉 위에서, 반지는 정말로 소파 밑에서 날아왔다. 사례금과 감사 인사가 쏟아졌다. 손목은 이틀 아팠다." }] },
+            { "text": "'분실물 소환소' 유료 영업 (건당 1갈레온)", "requirement": { "affinity": { "sable": 30 } }, "outcomes": [{ "stats": { "charms": 3 }, "galleons": 20, "affinity": { "sable": 5 }, "text": "세이블이 접수와 장부를 맡았다. 수수료 2할. \"자선은 지속 가능하지 않아. 사업은 영원하지.\" 영업 이틀 만에 20갈레온 순이익." }] },
+            { "text": "소환은 셀프라며 주문을 가르쳐준다", "outcomes": [{ "stats": { "intellect": 2, "charm": 2 }, "housePoints": 3, "text": "즉석 아씨오 강습회가 열렸다. 절반은 실패했지만 한 명이 첫 소환에 성공해 환호가 터졌다. 물고기를 주는 대신 낚시를 가르쳤다." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cond_delayed_letter",
+      "title": "일주일 묵힌 편지",
+      "trigger": { "weekMin": 19, "chance": 1, "priority": 9, "requirement": { "flags": { "delayed_letter": true } } },
+      "scenes": [
+        {
+          "text": "가방 깊숙이 넣어뒀던 분홍 봉투 — 요정 가루의 효력이 다한 지금, 조용히 열어본다. 안에는 짧은 문장: '결투 시범전에서 봤어. 넌 분명 더 강해질 거야. 올해가 기대돼. — 같은 학년의 누군가.'",
+          "choices": [
+            { "text": "누굴까, 두근거린다", "outcomes": [{ "stats": { "charm": 3, "courage": 2 }, "flags": { "secret_supporter": true }, "text": "필체를 아무리 봐도 모르겠다. 하지만 누군가 지켜본다는 것 — 그것만으로 어깨가 펴진다." }] },
+            { "text": "필적 조사에 들어간다", "requirement": { "stats": { "intellect": 25 } }, "outcomes": [{ "stats": { "intellect": 3 }, "flags": { "secret_supporter": true }, "text": "동급생 과제 두루마리들과 대조한 결과… 용의자 둘로 좁혔지만 거기서 멈추기로 했다. 어떤 미스터리는 풀지 않는 쪽이 낫다." }] }
+          ]
+        }
+      ]
+    }
+  ]
+}

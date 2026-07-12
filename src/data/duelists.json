@@ -1,0 +1,20 @@
+{
+  "_comment": "학기말 토너먼트 상대 — 학기당 3연전. hp/powerMult/aggression은 balance.json의 term 배율에 곱해지는 개별 보정. spells는 spells.json의 duel 가능 주문 id. 3학기 결승은 라이벌 이드리스 고정.",
+  "tournaments": {
+    "1": [
+      { "id": "t1_r1", "name": "겁먹은 2학년", "icon": "😰", "hpMult": 0.9, "powerMult": 0.9, "aggression": 0.5, "speed": 10, "spells": ["incendio", "expelliarmus"] },
+      { "id": "t1_r2", "name": "후플푸프 반대표", "icon": "🦡", "hpMult": 1.0, "powerMult": 1.0, "aggression": 0.6, "speed": 14, "spells": ["incendio", "protego", "expelliarmus"] },
+      { "id": "t1_r3", "name": "래번클로 이론파", "icon": "🦅", "hpMult": 1.1, "powerMult": 1.1, "aggression": 0.55, "speed": 16, "spells": ["stupefy", "protego", "petrificus"] }
+    ],
+    "2": [
+      { "id": "t2_r1", "name": "그리핀도르 돌격형", "icon": "🦁", "hpMult": 1.0, "powerMult": 1.1, "aggression": 0.85, "speed": 18, "spells": ["stupefy", "incendio", "verto_avis"] },
+      { "id": "t2_r2", "name": "슬리데린 책략가", "icon": "🐍", "hpMult": 1.1, "powerMult": 1.0, "aggression": 0.5, "speed": 20, "spells": ["expelliarmus", "protego", "petrificus", "stupefy"] },
+      { "id": "t2_r3", "name": "결투 클럽 2학년 에이스", "icon": "⚡", "hpMult": 1.2, "powerMult": 1.15, "aggression": 0.7, "speed": 22, "spells": ["stupefy", "protego", "verto_avis", "expelliarmus"] }
+    ],
+    "3": [
+      { "id": "t3_r1", "name": "작년 8강 3학년", "icon": "🎖️", "hpMult": 1.1, "powerMult": 1.1, "aggression": 0.65, "speed": 22, "spells": ["stupefy", "protego", "incendio", "petrificus"] },
+      { "id": "t3_r2", "name": "결투 클럽 부주장", "icon": "🥈", "hpMult": 1.2, "powerMult": 1.2, "aggression": 0.7, "speed": 24, "spells": ["stupefy", "protego", "impedimenta", "riddikulus"] },
+      { "id": "t3_r3", "name": "이드리스 밴", "icon": "🐍", "hpMult": 1.25, "powerMult": 1.25, "aggression": 0.75, "speed": 26, "spells": ["stupefy", "protego", "reducto", "verto_avis"], "isRival": true }
+    ]
+  }
+}
