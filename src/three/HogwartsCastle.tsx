@@ -290,6 +290,8 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
     const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.9, 1.4, 7, 6), TRUNK_MAT, N);
     const tier1 = new THREE.InstancedMesh(new THREE.ConeGeometry(6, 14, 7), FOLIAGE_MAT, N);
     const tier2 = new THREE.InstancedMesh(new THREE.ConeGeometry(4.2, 11, 7), FOLIAGE_MAT, N);
+    // 생성 시점에 그림자 플래그 — traverse 타이밍에 의존하지 않게
+    [trunk, tier1, tier2].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
     for (let i = 0; i < N; i++) {
       // 성 동남쪽 벨트에 뿌림
       const angle = Math.PI * (0.15 + Math.random() * 0.55);
@@ -320,7 +322,7 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
       if (mesh.material === SKY_MAT || WINDOW_MATERIALS.includes(mesh.material as THREE.MeshStandardMaterial)) return;
-      mesh.castShadow = true;
+      mesh.castShadow = !mesh.userData.noCastShadow; // 호수 등 대형 수평면은 캐스트 제외 (섀도맵 낭비)
       mesh.receiveShadow = true;
     });
   }, []);
@@ -336,8 +338,8 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} material={GROUND_MAT}>
         <circleGeometry args={[900, 48]} />
       </mesh>
-      {/* 검은 호수 (서쪽) — 실시간 반사 수면 (성·달이 물에 비친다) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-300, 0.2, 60]}>
+      {/* 검은 호수 (서쪽) — 실시간 반사 수면 (성·달이 물에 비친다). 그림자는 받기만 */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-300, 0.2, 60]} userData={{ noCastShadow: true }}>
         <circleGeometry args={[230, 40]} />
         <MeshReflectorMaterial
           resolution={512}
