@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
+import NightSky from './NightSky';
 import { EffectComposer, Bloom, N8AO, SMAA, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
 import HogwartsCastle from './HogwartsCastle';
@@ -165,7 +166,7 @@ function Atmosphere({ dawn }: { dawn: boolean }) {
         shadow-camera-top={320}
         shadow-camera-bottom={-320}
       />
-      <pointLight position={[0, 70, 0]} intensity={4000} distance={400} color="#ffd27a" />
+      <pointLight position={[0, 70, 0]} intensity={2200} distance={400} color="#ffd27a" />
       {/* 달 — 새벽엔 떠오르는 해 역할로 색이 바뀐다 */}
       <mesh position={[500, 380, -700]}>
         <sphereGeometry args={[45, 16, 16]} />
@@ -180,6 +181,8 @@ export default function SceneBackdrop({ scene }: { scene: SceneKey }) {
     <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
       <Canvas dpr={[1, 1.5]} shadows="soft" gl={{ toneMappingExposure: 1.45 }} camera={{ fov: 60, far: 2600, position: [220, 68, 220] }}>
         <fog attach="fog" args={['#0d0f1e', 300, 1500]} />
+        {/* 실사 밤하늘 HDRI (CC0) — 배경 + IBL 환경광. 은하수/별이 사진 그대로 */}
+        <NightSky />
         <Atmosphere dawn={scene === 'ending'} />
         <Stars radius={1200} depth={80} count={2500} factor={6} fade />
         <HogwartsCastle showLabels={false} />

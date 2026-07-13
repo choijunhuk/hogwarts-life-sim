@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { Billboard, MeshReflectorMaterial, Text } from '@react-three/drei';
 import {
   STONE_MAT, STONE_WIDE_MAT, STONE_DARK_MAT, ROOF_MAT, ROOF_DARK_MAT,
-  ROCK_MAT, HILL_MAT, GROUND_MAT, TRUNK_MAT, FOLIAGE_MAT, SKY_MAT,
+  ROCK_MAT, HILL_MAT, GROUND_MAT, TRUNK_MAT, FOLIAGE_MAT,
   ARCH_WINDOW_GEO, ARCH_WINDOW_GEO_L,
 } from './textures';
 
@@ -48,15 +48,15 @@ function Tower({ position, radius = 5, height = 40, windows = 8 }: {
   return (
     <group position={position}>
       <mesh position={[0, height / 2, 0]} material={STONE_MAT}>
-        <cylinderGeometry args={[radius, radius * 1.15, height, 16]} />
+        <cylinderGeometry args={[radius, radius * 1.15, height, 24]} />
       </mesh>
       {/* 코벨 — 지붕 밑 돌출 석재 테 (실루엣에 단차) */}
       <mesh position={[0, height + radius * 0.18, 0]} material={STONE_DARK_MAT}>
-        <cylinderGeometry args={[radius * 1.22, radius * 1.02, radius * 0.55, 16]} />
+        <cylinderGeometry args={[radius * 1.22, radius * 1.02, radius * 0.55, 24]} />
       </mesh>
       {/* 첨탑 지붕 — 영화의 뾰족한 슬레이트 콘 */}
       <mesh position={[0, height + radius * 1.35, 0]} material={ROOF_MAT}>
-        <coneGeometry args={[radius * 1.32, radius * 3.1, 16]} />
+        <coneGeometry args={[radius * 1.32, radius * 3.1, 24]} />
       </mesh>
       {/* 피니얼 — 첨탑 꼭대기 장식 */}
       <mesh position={[0, height + radius * 1.35 + radius * 1.75, 0]}>
@@ -321,7 +321,7 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
     root.current.traverse(o => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      if (mesh.material === SKY_MAT || WINDOW_MATERIALS.includes(mesh.material as THREE.MeshStandardMaterial)) return;
+      if (WINDOW_MATERIALS.includes(mesh.material as THREE.MeshStandardMaterial)) return;
       mesh.castShadow = !mesh.userData.noCastShadow; // 호수 등 대형 수평면은 캐스트 제외 (섀도맵 낭비)
       mesh.receiveShadow = true;
     });
@@ -329,10 +329,7 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
 
   return (
     <group ref={root}>
-      {/* 밤하늘 돔 — 지평선 여명 그라디언트 (fog 미적용) */}
-      <mesh renderOrder={-10} material={SKY_MAT}>
-        <sphereGeometry args={[2000, 24, 16]} />
-      </mesh>
+      {/* 하늘은 HDRI 배경(Environment)이 담당 — 돔 메시 제거 */}
 
       {/* 지형 */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} material={GROUND_MAT}>
@@ -359,7 +356,7 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
         [-250, -420, 120, 20], [430, -380, 140, 28],
       ] as const).map(([x, z, r, h], i) => (
         <mesh key={i} position={[x, h * 0.28, z]} scale={[1, 1, 0.8]}>
-          <coneGeometry args={[r, h, 10]} />
+          <coneGeometry args={[r, h, 20]} />
           <meshStandardMaterial color="#1e3224" roughness={1} />
         </mesh>
       ))}
@@ -379,7 +376,7 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
       </mesh>
       {([[-88, 34, 9], [70, -72, 7], [96, 20, 11], [-40, 96, 8], [30, 100, 6]] as const).map(([x, z, r], i) => (
         <mesh key={i} position={[x, r * 0.4, z]} rotation={[0.3 * i, i, 0]} material={ROCK_MAT}>
-          <dodecahedronGeometry args={[r, 0]} />
+          <dodecahedronGeometry args={[r, 1]} />
         </mesh>
       ))}
 

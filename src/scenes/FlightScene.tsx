@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
+import NightSky from '../three/NightSky';
 import { EffectComposer, Bloom, N8AO, SMAA, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
 import { useGameStore } from '../store/gameStore';
@@ -190,6 +191,8 @@ export default function FlightScene() {
     <div style={{ position: 'fixed', inset: 0, background: '#0d0f1e' }}>
       <Canvas dpr={[1, 1.5]} shadows="soft" gl={{ toneMappingExposure: 1.45 }} camera={{ fov: 70, far: 2600, position: [0, 80, 320] }}>
         <fog attach="fog" args={['#0d0f1e', 300, 1500]} />
+        {/* 실사 밤하늘 HDRI (CC0) — 배경 + IBL 환경광 */}
+        <NightSky />
         {/* 야간이지만 게임적 가독성 우선 — 실제 밤보다 훨씬 밝게 */}
         <ambientLight intensity={1.05} color="#9aa8d0" />
         <hemisphereLight args={['#5a6a9a', '#1a2418', 0.8]} />
@@ -209,7 +212,7 @@ export default function FlightScene() {
           shadow-camera-bottom={-320}
         />
         {/* 성 중심 온기 — 창문 불빛 뭉치 느낌 */}
-        <pointLight position={[0, 70, 0]} intensity={4000} distance={400} color="#ffd27a" />
+        <pointLight position={[0, 70, 0]} intensity={2200} distance={400} color="#ffd27a" />
         <mesh position={[500, 380, -700]}>
           <sphereGeometry args={[45, 16, 16]} />
           <meshStandardMaterial color="#f0ead6" emissive="#d8d0b8" emissiveIntensity={1.3} />

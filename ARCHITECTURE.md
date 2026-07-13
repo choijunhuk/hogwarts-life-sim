@@ -35,7 +35,8 @@ src/
 │                         #   freshGameState 3번째 인자로 리셋 경로마다 유지/삭제를 명시적으로 선택
 ├── scenes/               # 씬별 화면 (Title/…/Flight/Interior/Ending) — Interior=대강당 1인칭 도보(Walker)
 ├── three/                # ★ 3D 파트 (react-three-fiber) — lazy 청크로 분리
-│   ├── textures.ts       #   절차 생성 텍스처(돌벽/슬레이트/바위/잔디) + 공유 재질·아치 창문 지오메트리 (dispose 봉인)
+│   ├── textures.ts       #   실사 PBR 재질 — Poly Haven CC0 사진 텍스처(public/textures/) + 공유 지오메트리 (dispose 봉인)
+│   ├── NightSky.tsx      #   밤하늘 HDRI 배경+IBL (자체 Suspense — 캔버스 전체 블로킹 금지)
 │   ├── HogwartsCastle.tsx#   절차 생성 성/호수/숲/퀴디치장 (에셋 0 — textures.ts 재질 + 고딕 디테일: 소탑·버트레스·성가퀴·하늘 돔)
 │   ├── SceneBackdrop.tsx #   전역 3D 배경 + 씬별 카메라 포즈(POSES) + 결투 무대('duel-cast' 이벤트로 볼트 FX)
 │   ├── Ambience.tsx      #   성의 생명 연출 — 유령/부엉이/랜턴/연기/깃발/구름/별똥별/창문 깜빡임/호수 글린트
