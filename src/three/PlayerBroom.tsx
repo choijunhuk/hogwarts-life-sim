@@ -11,6 +11,7 @@ import { Trail } from '@react-three/drei';
 import * as THREE from 'three';
 import { flightInput, resetFlightInput } from '../utils/flightInput';
 import { resolveCollisions } from './colliders';
+import { Wizard } from './models';
 
 export interface BroomState {
   position: THREE.Vector3;
@@ -174,30 +175,33 @@ export default function PlayerBroom({ stateRef, flyingStat, start = [0, 60, 220]
   return (
     // 1인칭에선 빗자루/탑승자 메시 숨김 (트레일 포함 — 뒤에 있어 어차피 안 보임)
     <group ref={group} visible={!firstPerson}>
-      {/* 자루 */}
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.4]}>
-        <cylinderGeometry args={[0.09, 0.13, 3.4, 6]} />
-        <meshStandardMaterial color="#7a5230" flatShading />
+      {/* 자루 — 매끈한 테이퍼 + 손잡이 끝 살짝 들림 */}
+      <mesh rotation={[Math.PI / 2 - 0.06, 0, 0]} position={[0, 0.02, 0.5]} castShadow>
+        <cylinderGeometry args={[0.06, 0.12, 3.6, 12]} />
+        <meshStandardMaterial color="#6b4a28" roughness={0.55} />
       </mesh>
-      {/* 솔 */}
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.02, -1.7]}>
-        <coneGeometry args={[0.45, 1.4, 7]} />
-        <meshStandardMaterial color="#a8863f" flatShading />
+      {/* 자루 금속 밴드 (솔 묶는 링) */}
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, -1.05]}>
+        <cylinderGeometry args={[0.16, 0.16, 0.14, 12]} />
+        <meshStandardMaterial color="#c9a86a" metalness={0.75} roughness={0.35} />
       </mesh>
-      {/* 탑승자 — 로브(콘) + 머리 */}
-      <mesh position={[0, 0.55, 0.15]}>
-        <coneGeometry args={[0.5, 1.2, 7]} />
-        <meshStandardMaterial color="#1e1a2e" flatShading />
+      {/* 솔 — 겹친 원뿔 3장 (끝이 흐트러진 짚단 느낌) */}
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.02, -1.8]} castShadow>
+        <coneGeometry args={[0.4, 1.6, 12]} />
+        <meshStandardMaterial color="#a8863f" roughness={1} />
       </mesh>
-      <mesh position={[0, 1.35, 0.15]}>
-        <sphereGeometry args={[0.32, 8, 8]} />
-        <meshStandardMaterial color="#e8c9a0" flatShading />
+      <mesh rotation={[Math.PI / 2 + 0.18, 0, 0]} position={[0.06, 0.1, -1.85]}>
+        <coneGeometry args={[0.3, 1.5, 10]} />
+        <meshStandardMaterial color="#96762f" roughness={1} />
       </mesh>
-      {/* 뒤로 흩날리는 목도리 — 작게, 포인트 컬러만 */}
-      <mesh position={[0, 1.05, -0.45]} rotation={[0.7, 0, 0.1]}>
-        <planeGeometry args={[0.18, 0.55]} />
-        <meshStandardMaterial color="#8a2f26" side={THREE.DoubleSide} />
+      <mesh rotation={[Math.PI / 2 - 0.18, 0.1, 0]} position={[-0.06, -0.06, -1.85]}>
+        <coneGeometry args={[0.3, 1.5, 10]} />
+        <meshStandardMaterial color="#b8965a" roughness={1} />
       </mesh>
+      {/* 탑승자 — 공유 마법사 모델 (숙인 라이딩 자세, 목도리 포함) */}
+      <group position={[0, 0.1, 0.35]} scale={0.72}>
+        <Wizard pose="broom" scarf="#8a2f26" />
+      </group>
       {/* 고속 트레일 — 빗자루 꼬리의 빛 궤적. Trail이 자식(앵커)의 월드 좌표를 추적 */}
       {fast && (
         <Trail width={2.4} length={7} color="#9db4ff" attenuation={w => w * w} decay={2}>

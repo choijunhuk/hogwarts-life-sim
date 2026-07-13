@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
 import NightSky from './NightSky';
+import { Wizard } from './models';
 import { EffectComposer, Bloom, N8AO, SMAA, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
 import HogwartsCastle from './HogwartsCastle';
@@ -89,16 +90,10 @@ function DuelStage() {
     (boltMesh.current.material as THREE.MeshStandardMaterial).color.set(b.side === 'player' ? '#ffd700' : '#7ddf7d');
   });
 
+  // 마주보는 결투 자세 — 공유 마법사 모델 (지팡이 든 stand 포즈)
   const wizard = (x: number, robe: string) => (
-    <group position={[STAGE[0] + x, STAGE[1] + 0.5, STAGE[2]]}>
-      <mesh position={[0, 1.1, 0]}>
-        <coneGeometry args={[0.8, 2.2, 7]} />
-        <meshStandardMaterial color={robe} flatShading />
-      </mesh>
-      <mesh position={[0, 2.5, 0]}>
-        <sphereGeometry args={[0.42, 8, 8]} />
-        <meshStandardMaterial color="#e8c9a0" flatShading />
-      </mesh>
+    <group position={[STAGE[0] + x, STAGE[1] + 0.5, STAGE[2]]} rotation={[0, x < 0 ? Math.PI / 2 : -Math.PI / 2, 0]} scale={1.4}>
+      <Wizard pose="stand" robe={robe} />
     </group>
   );
 
@@ -179,7 +174,7 @@ function Atmosphere({ dawn }: { dawn: boolean }) {
 export default function SceneBackdrop({ scene }: { scene: SceneKey }) {
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
-      <Canvas dpr={[1, 1.5]} shadows="soft" gl={{ toneMappingExposure: 1.45 }} camera={{ fov: 60, far: 2600, position: [220, 68, 220] }}>
+      <Canvas dpr={[1, 1.5]} shadows="percentage" gl={{ toneMappingExposure: 1.45 }} camera={{ fov: 60, far: 2600, position: [220, 68, 220] }}>
         <fog attach="fog" args={['#0d0f1e', 300, 1500]} />
         {/* 실사 밤하늘 HDRI (CC0) — 배경 + IBL 환경광. 은하수/별이 사진 그대로 */}
         <NightSky />

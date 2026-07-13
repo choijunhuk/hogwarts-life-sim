@@ -7,12 +7,13 @@
 // ============================================================
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { Billboard, MeshReflectorMaterial, Text } from '@react-three/drei';
+import { MeshReflectorMaterial } from '@react-three/drei';
 import {
   STONE_MAT, STONE_WIDE_MAT, STONE_DARK_MAT, ROOF_MAT, ROOF_DARK_MAT,
-  ROCK_MAT, HILL_MAT, GROUND_MAT, TRUNK_MAT, FOLIAGE_MAT,
+  ROCK_MAT, HILL_MAT, GROUND_MAT,
   ARCH_WINDOW_GEO, ARCH_WINDOW_GEO_L,
 } from './textures';
+import { PineForest, stripeTexture } from './models';
 
 const WINDOW_GLOW = '#ffd27a';
 
@@ -202,12 +203,12 @@ export function Hoop({ position, height }: { position: [number, number, number];
   return (
     <group position={position}>
       <mesh position={[0, height / 2, 0]}>
-        <cylinderGeometry args={[0.35, 0.35, height, 8]} />
-        <meshStandardMaterial color="#c8b98a" roughness={0.8} />
+        <cylinderGeometry args={[0.28, 0.4, height, 12]} />
+        <meshStandardMaterial color="#b8a878" metalness={0.55} roughness={0.45} />
       </mesh>
       <mesh position={[0, height + 3, 0]} rotation={[0, Math.PI / 2, 0]}>
-        <torusGeometry args={[3, 0.35, 8, 24]} />
-        <meshStandardMaterial color="#e0d5ac" roughness={0.7} />
+        <torusGeometry args={[3, 0.32, 12, 32]} />
+        <meshStandardMaterial color="#d8c890" metalness={0.65} roughness={0.35} />
       </mesh>
     </group>
   );
@@ -271,50 +272,40 @@ function Hogsmeade() {
   );
 }
 
-/** 랜드마크 이름표 — 자유 비행에서만 표시 */
+/** 랜드마크 이름표 — 자유 비행에서만 표시.
+ *  ※ drei <Text>(troika) 금지 — 폰트 로딩 서스펜드가 캔버스 전체를 검정화면으로 만든 전례.
+ *    시스템 폰트 캔버스 스프라이트는 로딩이 없어 안전. */
+const labelCache = new Map<string, THREE.CanvasTexture>();
+function labelTexture(text: string): THREE.CanvasTexture {
+  let t = labelCache.get(text);
+  if (t) return t;
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 128;
+  const ctx = c.getContext('2d')!;
+  ctx.font = 'bold 56px "Nanum Myeongjo", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = '#0d0f1e';
+  ctx.strokeText(text, 256, 64);
+  ctx.fillStyle = '#f0e6d2';
+  ctx.fillText(text, 256, 64);
+  t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.dispose = () => {};
+  labelCache.set(text, t);
+  return t;
+}
+
 function Label({ position, text }: { position: [number, number, number]; text: string }) {
   return (
-    <Billboard position={position}>
-      <Text fontSize={7} color="#f0e6d2" outlineWidth={0.35} outlineColor="#0d0f1e">
-        {text}
-      </Text>
-    </Billboard>
+    <sprite position={position} scale={[42, 10.5, 1]}>
+      <spriteMaterial map={labelTexture(text)} transparent depthWrite={false} fog={false} />
+    </sprite>
   );
 }
 
 export default function HogwartsCastle({ showLabels = false }: { showLabels?: boolean }) {
-  // 금지된 숲 — 인스턴싱. 줄기 + 침엽 2단 (같은 시드 변환 공유)
-  const forest = useMemo(() => {
-    const dummy = new THREE.Object3D();
-    const N = 220;
-    const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.9, 1.4, 7, 6), TRUNK_MAT, N);
-    const tier1 = new THREE.InstancedMesh(new THREE.ConeGeometry(6, 14, 7), FOLIAGE_MAT, N);
-    const tier2 = new THREE.InstancedMesh(new THREE.ConeGeometry(4.2, 11, 7), FOLIAGE_MAT, N);
-    // 생성 시점에 그림자 플래그 — traverse 타이밍에 의존하지 않게
-    [trunk, tier1, tier2].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
-    for (let i = 0; i < N; i++) {
-      // 성 동남쪽 벨트에 뿌림
-      const angle = Math.PI * (0.15 + Math.random() * 0.55);
-      const dist = 260 + Math.random() * 280;
-      const s = 0.6 + Math.random() * 1.6;
-      const x = Math.cos(angle) * dist, z = Math.sin(angle) * dist;
-      const ry = Math.random() * Math.PI;
-      const place = (mesh: THREE.InstancedMesh, y: number) => {
-        dummy.position.set(x, y * s, z);
-        dummy.scale.set(s, s, s);
-        dummy.rotation.set(0, ry, 0);
-        dummy.updateMatrix();
-        mesh.setMatrixAt(i, dummy.matrix);
-      };
-      place(trunk, 3.5);
-      place(tier1, 10);
-      place(tier2, 18);
-    }
-    return [trunk, tier1, tier2];
-  }, []);
-  // <primitive>는 r3f가 dispose하지 않음 — 숲 지오메트리도 언마운트 시 직접 정리
-  useEffect(() => () => { forest.forEach(m => m.geometry.dispose()); }, [forest]);
-
   // 그림자 일괄 등록 — 하늘 돔·발광 창문은 제외 (거대 돔이 섀도맵을 오염시키고, 창문은 광원 그 자체)
   const root = useRef<THREE.Group>(null!);
   useEffect(() => {
@@ -368,7 +359,7 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
       </mesh>
 
       {/* 금지된 숲 */}
-      {forest.map((m, i) => <primitive key={i} object={m} />)}
+      <PineForest />
 
       {/* ---- 성이 앉은 바위 언덕 (+ 기슭 바위들) ---- */}
       <mesh position={[0, 11, 0]} material={HILL_MAT}>
@@ -479,11 +470,19 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
         </group>
       ))}
 
-      {/* ---- 퀴디치 경기장 (북동쪽 평지) ---- */}
+      {/* ---- 퀴디치 경기장 (북동쪽 평지) — 중세 토너먼트 텐트 스타일 ---- */}
       <group position={[230, 0, -160]}>
-        {/* 타원 필드 */}
+        {/* 타원 필드 + 흰 경기 라인 (외곽 타원 + 중앙원) */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.3, 0]} scale={[1.6, 1, 1]} material={GROUND_MAT}>
-          <circleGeometry args={[42, 32]} />
+          <circleGeometry args={[42, 48]} />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.42, 0]} scale={[1.6, 1, 1]}>
+          <ringGeometry args={[40.4, 41.4, 64]} />
+          <meshBasicMaterial color="#cfd8d0" transparent opacity={0.55} />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.42, 0]}>
+          <ringGeometry args={[7.4, 8.2, 48]} />
+          <meshBasicMaterial color="#cfd8d0" transparent opacity={0.55} />
         </mesh>
         {/* 골대 3개 × 양 진영 */}
         <Hoop position={[-58, 0, -8]} height={14} />
@@ -492,23 +491,46 @@ export default function HogwartsCastle({ showLabels = false }: { showLabels?: bo
         <Hoop position={[58, 0, -8]} height={12} />
         <Hoop position={[62, 0, 0]} height={18} />
         <Hoop position={[58, 0, 8]} height={14} />
-        {/* 관중석 타워 — 4개 기숙사 색 텐트 */}
-        {(['#a4392f', '#b8860b', '#2c4a7c', '#2a623d'] as const).map((c, i) => {
+        {/* 관중석 — 석재 기단 + 기숙사색 줄무늬 텐트 드럼 + 원뿔 지붕 + 배너 */}
+        {([
+          ['#a4392f', '#d4a017'], ['#b8860b', '#2b2b2b'],
+          ['#2c4a7c', '#8b6f47'], ['#2a623d', '#aaaaaa'],
+        ] as const).map(([c, accent], i) => {
           const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+          const stripes = stripeTexture(c, '#e8e0cc');
           return (
-            <group key={c} position={[Math.cos(a) * 62, 0, Math.sin(a) * 40]}>
-              <mesh position={[0, 9, 0]}>
-                <boxGeometry args={[10, 18, 10]} />
-                <meshStandardMaterial color={c} roughness={0.9} />
+            <group key={c} position={[Math.cos(a) * 62, 0, Math.sin(a) * 40]} rotation={[0, -a + Math.PI / 2, 0]}>
+              {/* 석재 기단 */}
+              <mesh position={[0, 3, 0]} material={STONE_DARK_MAT}>
+                <cylinderGeometry args={[6.2, 7, 6, 12]} />
               </mesh>
-              {/* 텐트 지붕 — 뾰족 콘 + 깃대 */}
+              {/* 줄무늬 텐트 드럼 (관중석 몸통) */}
+              <mesh position={[0, 12, 0]}>
+                <cylinderGeometry args={[5.6, 6.2, 12, 16]} />
+                <meshStandardMaterial map={stripes} roughness={0.95} />
+              </mesh>
+              {/* 관중석 개구부 (어두운 발코니 띠) */}
+              <mesh position={[0, 16.2, 0]}>
+                <cylinderGeometry args={[5.65, 5.65, 2.4, 16, 1, true]} />
+                <meshStandardMaterial color="#14101c" side={THREE.DoubleSide} />
+              </mesh>
+              {/* 원뿔 텐트 지붕 (줄무늬) */}
               <mesh position={[0, 21.5, 0]}>
-                <coneGeometry args={[8, 9, 4]} />
-                <meshStandardMaterial color={c} roughness={0.9} />
+                <coneGeometry args={[7, 8, 16]} />
+                <meshStandardMaterial map={stripes} roughness={0.95} />
               </mesh>
+              {/* 깃대 + 금장 피니얼 + 배너 */}
               <mesh position={[0, 27, 0]}>
-                <cylinderGeometry args={[0.12, 0.12, 4, 5]} />
+                <cylinderGeometry args={[0.12, 0.12, 5, 6]} />
                 <meshStandardMaterial color="#55504a" />
+              </mesh>
+              <mesh position={[0, 29.6, 0]}>
+                <sphereGeometry args={[0.35, 10, 8]} />
+                <meshStandardMaterial color="#c9a86a" metalness={0.8} roughness={0.35} emissive="#8a6a30" emissiveIntensity={0.4} />
+              </mesh>
+              <mesh position={[1.6, 28.2, 0]}>
+                <planeGeometry args={[3, 1.6]} />
+                <meshStandardMaterial color={accent} side={THREE.DoubleSide} roughness={1} />
               </mesh>
             </group>
           );

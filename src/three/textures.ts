@@ -54,6 +54,8 @@ export const HILL_MAT = pbr('aerial_rocks_04', [8, 3], { normalScale: 1.2 });
 export const GROUND_MAT = pbr('forest_ground_04', [120, 120], { tint: '#93a894', normalScale: 0.8 }); // 야간 초지 — 따뜻한 광원 아래서 누레지지 않게 냉녹색 틴트
 export const FOLIAGE_MAT = pbr('forest_ground_04', [2, 2], { tint: '#6e8f74', normalScale: 1 });
 export const TRUNK_MAT = seal(new THREE.MeshStandardMaterial({ color: '#3a2e22', roughness: 1 }));
+export const BARK_MAT = pbr('pine_bark', [1, 3], { normalScale: 1.3 });
+export const LEAVES_MAT = pbr('forest_leaves_03', [2, 2], { tint: '#57705c', normalScale: 1.1 }); // 침엽 덩어리 — 냉녹색
 
 /* ---------- 부드러운 원형 알파 마스크 — 글로우/글린트의 하드 엣지 제거 ---------- */
 const softCanvas = (() => {

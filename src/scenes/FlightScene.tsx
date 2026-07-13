@@ -189,7 +189,7 @@ export default function FlightScene() {
 
   return (
     <div style={{ position: 'fixed', inset: 0, background: '#0d0f1e' }}>
-      <Canvas dpr={[1, 1.5]} shadows="soft" gl={{ toneMappingExposure: 1.45 }} camera={{ fov: 70, far: 2600, position: [0, 80, 320] }}>
+      <Canvas dpr={[1, 1.5]} shadows="percentage" gl={{ toneMappingExposure: 1.45 }} camera={{ fov: 70, far: 2600, position: [0, 80, 320] }}>
         <fog attach="fog" args={['#0d0f1e', 300, 1500]} />
         {/* 실사 밤하늘 HDRI (CC0) — 배경 + IBL 환경광 */}
         <NightSky />
