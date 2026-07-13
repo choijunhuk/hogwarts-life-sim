@@ -173,8 +173,8 @@ export default function PlayerBroom({ stateRef, flyingStat, start = [0, 60, 220]
   });
 
   return (
-    // 1인칭에선 빗자루/탑승자 메시 숨김 (트레일 포함 — 뒤에 있어 어차피 안 보임)
-    <group ref={group} visible={!firstPerson}>
+    // 1인칭에서도 빗자루는 보인다 (아래를 보면 자루+솔) — 시야를 가리는 탑승자만 숨김
+    <group ref={group}>
       {/* 자루 — 매끈한 테이퍼 + 손잡이 끝 살짝 들림 */}
       <mesh rotation={[Math.PI / 2 - 0.06, 0, 0]} position={[0, 0.02, 0.5]} castShadow>
         <cylinderGeometry args={[0.06, 0.12, 3.6, 12]} />
@@ -198,8 +198,8 @@ export default function PlayerBroom({ stateRef, flyingStat, start = [0, 60, 220]
         <coneGeometry args={[0.3, 1.5, 10]} />
         <meshStandardMaterial color="#b8965a" roughness={1} />
       </mesh>
-      {/* 탑승자 — 공유 마법사 모델 (숙인 라이딩 자세, 목도리 포함) */}
-      <group position={[0, 0.1, 0.35]} scale={0.72}>
+      {/* 탑승자 — 공유 마법사 모델 (숙인 라이딩 자세, 목도리 포함). 1인칭에선 숨김 */}
+      <group position={[0, 0.1, 0.35]} scale={0.72} visible={!firstPerson}>
         <Wizard pose="broom" scarf="#8a2f26" />
       </group>
       {/* 고속 트레일 — 빗자루 꼬리의 빛 궤적. Trail이 자식(앵커)의 월드 좌표를 추적 */}

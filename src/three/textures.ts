@@ -29,10 +29,12 @@ function tex(file: string, repeatX: number, repeatY: number, srgb: boolean): THR
  *  arm의 G채널이 three의 roughnessMap 채널과 일치. aoMap은 uv1 요구라 생략(야간이라 차이 미미). */
 function pbr(slug: string, repeat: [number, number], opts?: {
   tint?: string; normalScale?: number; roughnessBias?: number;
+  /** 디퓨즈만 2K로 (노멀/ARM은 1K 유지 — 용량 대비 체감 미미) */
+  diff2k?: boolean;
 }): THREE.MeshStandardMaterial {
   const [rx, ry] = repeat;
   const m = new THREE.MeshStandardMaterial({
-    map: tex(`${slug}_diff_1k.jpg`, rx, ry, true),
+    map: tex(`${slug}_diff_${opts?.diff2k ? '2k' : '1k'}.jpg`, rx, ry, true),
     normalMap: tex(`${slug}_nor_gl_1k.jpg`, rx, ry, false),
     roughnessMap: tex(`${slug}_arm_1k.jpg`, rx, ry, false),
     roughness: opts?.roughnessBias ?? 1,
@@ -44,11 +46,11 @@ function pbr(slug: string, repeat: [number, number], opts?: {
 }
 
 // ---- 공유 재질 (기존 이름 유지 — 소비처 무수정) ----
-export const STONE_MAT = pbr('castle_wall_slates', [3, 6], { normalScale: 1.2 });
-export const STONE_WIDE_MAT = pbr('castle_wall_slates', [7, 3], { normalScale: 1.2 });
-export const STONE_DARK_MAT = pbr('medieval_blocks_02', [4, 3], { tint: '#938ea6', normalScale: 1.1 });
-export const ROOF_MAT = pbr('roof_slates_02', [3, 3], { tint: '#9aa6cc', normalScale: 1.3 });
-export const ROOF_DARK_MAT = pbr('roof_slates_02', [4, 3], { tint: '#7d88b0', normalScale: 1.3 });
+export const STONE_MAT = pbr('castle_wall_slates', [3, 6], { normalScale: 1.2, diff2k: true });
+export const STONE_WIDE_MAT = pbr('castle_wall_slates', [7, 3], { normalScale: 1.2, diff2k: true });
+export const STONE_DARK_MAT = pbr('medieval_blocks_02', [4, 3], { tint: '#938ea6', normalScale: 1.1, diff2k: true });
+export const ROOF_MAT = pbr('roof_slates_02', [3, 3], { tint: '#9aa6cc', normalScale: 1.3, diff2k: true });
+export const ROOF_DARK_MAT = pbr('roof_slates_02', [4, 3], { tint: '#7d88b0', normalScale: 1.3, diff2k: true });
 export const ROCK_MAT = pbr('aerial_rocks_04', [2, 2], { normalScale: 1.4 });
 export const HILL_MAT = pbr('aerial_rocks_04', [8, 3], { normalScale: 1.2 });
 export const GROUND_MAT = pbr('forest_ground_04', [120, 120], { tint: '#93a894', normalScale: 0.8 }); // 야간 초지 — 따뜻한 광원 아래서 누레지지 않게 냉녹색 틴트

@@ -53,6 +53,150 @@ const STONE = '#57536a';
 const STONE_DARK = '#454152';
 const WOOD = '#5a4630';
 const HOUSE_RUNNERS = ['#a4392f', '#b8860b', '#2c4a7c', '#2a623d']; // 그리핀도르/후플푸프/래번클로/슬리데린
+const HOUSE_ICONS = ['🦁', '🦡', '🦅', '🐍'];
+
+/* ---------- 기숙사 배너 텍스처 — 색 바탕 + 문장 + 테두리 (캔버스 1회 생성) ---------- */
+const bannerCache = new Map<number, THREE.CanvasTexture>();
+function bannerTexture(houseIdx: number): THREE.CanvasTexture {
+  let t = bannerCache.get(houseIdx);
+  if (t) return t;
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 256;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = HOUSE_RUNNERS[houseIdx];
+  ctx.fillRect(0, 0, 128, 256);
+  // 세로 명암 — 천 주름
+  for (let x = 0; x < 128; x += 16) {
+    ctx.fillStyle = (x / 16) % 2 ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.05)';
+    ctx.fillRect(x, 0, 16, 256);
+  }
+  // 금테
+  ctx.strokeStyle = '#d4a017';
+  ctx.lineWidth = 7;
+  ctx.strokeRect(6, 6, 116, 244);
+  // 문장 (이모지 — 시스템 폰트, 로딩 없음)
+  ctx.font = '64px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(HOUSE_ICONS[houseIdx], 64, 110);
+  t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.dispose = () => {};
+  bannerCache.set(houseIdx, t);
+  return t;
+}
+
+/* ---------- 천장 기숙사 배너 4 — 테이블 위 공중에서 흔들림 ---------- */
+function HouseBanners() {
+  const refs = useRef<(THREE.Mesh | null)[]>([]);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    refs.current.forEach((m, i) => {
+      if (!m) return;
+      m.rotation.x = Math.sin(t * 0.8 + i * 1.7) * 0.06;
+      m.rotation.z = Math.sin(t * 0.6 + i * 2.3) * 0.04;
+    });
+  });
+  return (
+    <>
+      {[-15, -5, 5, 15].map((x, i) => (
+        <group key={x} position={[x, 14, -14]}>
+          <mesh position={[0, 2.6, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.06, 0.06, 3.4, 6]} />
+            <meshStandardMaterial color="#55504a" />
+          </mesh>
+          <mesh ref={el => { refs.current[i] = el; }} position={[0, 0, 0]}>
+            <planeGeometry args={[3.2, 6, 1, 4]} />
+            <meshStandardMaterial map={bannerTexture(i)} side={THREE.DoubleSide} roughness={1} />
+          </mesh>
+        </group>
+      ))}
+    </>
+  );
+}
+
+/* ---------- 움직이는 초상화 — 액자 + 인물 실루엣이 좌우로 서성임 ---------- */
+const portraitCache = new Map<number, { tex: THREE.CanvasTexture; draw: (t: number) => void }>();
+function portraitPainting(seed: number) {
+  let entry = portraitCache.get(seed);
+  if (entry) return entry;
+  const c = document.createElement('canvas');
+  c.width = 96; c.height = 128;
+  const ctx = c.getContext('2d')!;
+  const bg = ['#2c2418', '#1e2a30', '#33202a', '#22301e'][seed % 4];
+  const robe = ['#4a3a5a', '#5a3a30', '#2f4a58', '#4f4630'][seed % 4];
+  const draw = (t: number) => {
+    // 배경
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 96, 128);
+    // 은은한 배경 창
+    ctx.fillStyle = 'rgba(255,220,150,0.12)';
+    ctx.fillRect(60, 14, 22, 34);
+    // 인물 — x가 시간에 따라 왔다갔다 (액자 안을 "서성인다")
+    const px = 48 + Math.sin(t * 0.5 + seed * 2.1) * 20;
+    const bob = Math.sin(t * 2.2 + seed) * 1.5;
+    ctx.fillStyle = robe;
+    ctx.beginPath(); // 로브
+    ctx.moveTo(px - 14, 128);
+    ctx.quadraticCurveTo(px - 10, 70 + bob, px, 64 + bob);
+    ctx.quadraticCurveTo(px + 10, 70 + bob, px + 14, 128);
+    ctx.fill();
+    ctx.fillStyle = '#d8b890';
+    ctx.beginPath(); // 머리
+    ctx.arc(px, 54 + bob, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = robe;
+    ctx.beginPath(); // 모자
+    ctx.moveTo(px - 12, 50 + bob);
+    ctx.lineTo(px + 12, 50 + bob);
+    ctx.lineTo(px + 2, 30 + bob);
+    ctx.fill();
+  };
+  draw(0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.dispose = () => {};
+  entry = { tex, draw };
+  portraitCache.set(seed, entry);
+  return entry;
+}
+
+function MovingPortraits() {
+  const items = useMemo(() => [-26, -10, 6, 22].flatMap((z, i) => ([
+    { z, side: -1 as const, seed: i },
+    { z: z + 8, side: 1 as const, seed: i + 4 },
+  ])), []);
+  const accum = useRef(0);
+  useFrame(({ clock }, dt) => {
+    // 8fps로만 다시 그림 — 캔버스 8장 매 프레임 갱신은 낭비
+    accum.current += dt;
+    if (accum.current < 0.125) return;
+    accum.current = 0;
+    const t = clock.elapsedTime;
+    items.forEach(it => {
+      const p = portraitPainting(it.seed);
+      p.draw(t);
+      p.tex.needsUpdate = true;
+    });
+  });
+  return (
+    <>
+      {items.map((it, i) => (
+        <group key={i} position={[it.side * 21.2, 7.5, it.z]} rotation={[0, it.side * -Math.PI / 2, 0]}>
+          {/* 금박 액자 */}
+          <mesh>
+            <boxGeometry args={[3.4, 4.4, 0.18]} />
+            <meshStandardMaterial color="#8a6a30" metalness={0.6} roughness={0.4} />
+          </mesh>
+          <mesh position={[0, 0, 0.1]}>
+            <planeGeometry args={[2.9, 3.9]} />
+            <meshStandardMaterial map={portraitPainting(it.seed).tex} />
+          </mesh>
+        </group>
+      ))}
+    </>
+  );
+}
 
 /* ---------- 떠다니는 촛불 — 인스턴싱 2벌(초 몸통 + 불꽃) ---------- */
 function FloatingCandles() {
@@ -304,10 +448,12 @@ export default function GreatHall() {
       ))}
       <pointLight position={[0, 6, 34]} color="#ffa050" intensity={140} distance={18} />
 
-      {/* 촛불/유령 */}
+      {/* 촛불/유령/기숙사 배너/움직이는 초상화 */}
       <FloatingCandles />
       <HallGhost phase={0} radius={10} />
       <HallGhost phase={3.5} radius={16} />
+      <HouseBanners />
+      <MovingPortraits />
 
       {/* 실내 기본 조명 — 따뜻한 앰비언트 + 천장에서 내려오는 은은한 달빛 */}
       <ambientLight intensity={0.55} color="#c8b89a" />

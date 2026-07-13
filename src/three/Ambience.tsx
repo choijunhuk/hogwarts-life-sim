@@ -83,6 +83,50 @@ function Owls() {
   );
 }
 
+/* ---------- 헤드위그 — 흰올빼미 한 마리, 천문탑 주위 저공 선회 ---------- */
+function Hedwig() {
+  const group = useRef<THREE.Group>(null!);
+  const wingL = useRef<THREE.Mesh>(null!);
+  const wingR = useRef<THREE.Mesh>(null!);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    const a = t * 0.22 + 1.5;
+    // 천문탑(-38,-30) 주위 반경 30, 무리보다 낮게 — 눈에 띄는 단독 비행
+    group.current.position.set(
+      -38 + Math.cos(a) * 30,
+      78 + Math.sin(a * 2.3) * 5,
+      -30 + Math.sin(a) * 30,
+    );
+    group.current.rotation.y = -a;
+    const flap = Math.sin(t * 8) * 0.7;
+    wingL.current.rotation.z = flap;
+    wingR.current.rotation.z = -flap;
+  });
+  return (
+    <group ref={group}>
+      {/* 몸통 — 흰색 (달빛에 빛나게 살짝 발광) */}
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <capsuleGeometry args={[0.45, 0.8, 6, 10]} />
+        <meshStandardMaterial color="#f2f0ea" emissive="#c8c4b8" emissiveIntensity={0.25} roughness={0.9} />
+      </mesh>
+      {/* 머리 + 귀깃 */}
+      <mesh position={[0, 0.35, 0.75]}>
+        <sphereGeometry args={[0.34, 10, 8]} />
+        <meshStandardMaterial color="#f6f4ee" emissive="#c8c4b8" emissiveIntensity={0.25} roughness={0.9} />
+      </mesh>
+      {/* 날개 — 좌우 플랩 */}
+      <mesh ref={wingL} position={[0.5, 0.1, 0]}>
+        <planeGeometry args={[1.6, 0.7]} />
+        <meshStandardMaterial color="#eceada" side={THREE.DoubleSide} roughness={0.95} />
+      </mesh>
+      <mesh ref={wingR} position={[-0.5, 0.1, 0]}>
+        <planeGeometry args={[1.6, 0.7]} />
+        <meshStandardMaterial color="#eceada" side={THREE.DoubleSide} roughness={0.95} />
+      </mesh>
+    </group>
+  );
+}
+
 /* ---------- 떠다니는 랜턴 — 안뜰의 따뜻한 점광 ---------- */
 function Lanterns() {
   const mesh = useRef<THREE.InstancedMesh>(null!);
@@ -422,6 +466,7 @@ export default function CastleAmbience() {
       <Ghost center={[-38, 0, -30]} radius={22} height={70} speed={0.25} phase={0} />
       <Ghost center={[12, 0, -18]} radius={30} height={45} speed={0.18} phase={3} />
       <Owls />
+      <Hedwig />
       <Lanterns />
       <ChimneySmoke origin={[-20, 45, 10]} />
       <Flags />
